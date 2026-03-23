@@ -1290,6 +1290,27 @@
             box-shadow: inset 0 0 15px gold;
         }
 
+        .claim-btn {
+            background: linear-gradient(145deg, #ffae42, #ff5e9c);
+            border: none;
+            border-radius: 60px;
+            color: #1d002b;
+            font-weight: 800;
+            font-size: 1.8rem;
+            padding: 15px 25px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #9b3f6b, 0 5px 15px black;
+            transition: 0.04s linear;
+            border: 2px solid #ffffc0;
+            margin-left: 15px;
+            display: inline-block;
+        }
+        
+        .claim-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #9b3f6b, 0 5px 15px black;
+        }
+
         .jackpot-glow {
             animation: jackpotPulse 1s infinite;
         }
@@ -3703,6 +3724,11 @@
                 min-height: 50px;
                 padding: 15px;
             }
+            .claim-btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+                min-height: 32px;
+            }
         }
     </style>
 </head>
@@ -3998,12 +4024,12 @@
 <script>
     (function() {
         // ----- GLOBAL STATE -----
-        let dias = 5;
+        let dias = 55;
         let lives = 3;
         let maxLives = 3;
         let currentLevel = 0;
         let correctCounter = 0;
-        let totalPoints = 0;
+        let totalPoints = 20;
         let ownedCharacters = ['tan'];
         let selectedCharacter = 'tan';
         
@@ -4027,16 +4053,16 @@
         // Character data with PNG images - UPDATED CHE'S ABILITY
         const characters = [
             { name:'tan',  ability:'➕ calm waters', price:0, image:'images/tan.png' },
-            { name:'bae',  ability:'💠 +1 diamond per correct answer in every level', price:15, image:'images/bae.png' },
-            { name:'joy',  ability:'🔍 big treasure: chest is 2x bigger', price:16, image:'images/joy.png' },
-            { name:'tel',  ability:'🔑 key master', price:15, image:'images/tel.png' },
-            { name:'tin',  ability:'💰 50% off hearts, 10% off characters', price:12, image:'images/tin.png' },
-            { name:'nel',  ability:'🧠 50% chance: shows last digit', price:20, image:'images/nel.png' },
-            { name:'che',  ability:'⚡ fast bite - fishing meter fills 3x faster', price:10, image:'images/che.png' },
-            { name:'rj',   ability:'🎯 treasure sense: reveal key', price:13, image:'images/rj.png' },
-            { name:'dave', ability:'❤️‍🔥 extra health (max 4 hearts)', price:20, image:'images/dave.png' },
-            { name:'joyce',ability:'🔥 treasure streak: +5 every 3 correct in a row', price:15, image:'images/joyce.png' },
-            { name:'nics', ability:'🚀 comeback Reward: last-attempt', price:18, image:'images/nics.png' }
+            { name:'bae',  ability:'💠 +1 diamond per correct answer in every level', price:35, image:'images/bae.png' },
+            { name:'joy',  ability:'🔍 big treasure: chest is 2x bigger', price:40, image:'images/joy.png' },
+            { name:'tel',  ability:'🔑 key master', price:37, image:'images/tel.png' },
+            { name:'tin',  ability:'💰 50% off hearts, 10% off characters', price:33, image:'images/tin.png' },
+            { name:'nel',  ability:'🧠 50% chance: shows last digit', price:50, image:'images/nel.png' },
+            { name:'che',  ability:'⚡ fast bite - fishing meter fills 3x faster', price:44, image:'images/che.png' },
+            { name:'rj',   ability:'🎯 treasure sense: reveal key', price:41, image:'images/rj.png' },
+            { name:'dave', ability:'❤️‍🔥 extra health (max 4 hearts)', price:48, image:'images/dave.png' },
+            { name:'joyce',ability:'🔥 treasure streak: +5 every 3 correct in a row', price:39, image:'images/joyce.png' },
+            { name:'nics', ability:'🚀 comeback Reward: last-attempt', price:34, image:'images/nics.png' }
         ];
 
         // Building data – SHOP (index 0) is now disabled, BARN added at end.
@@ -4081,7 +4107,7 @@
         // SUPER SIMPLE game instructions
         const gameInstructions = {
             level1: [
-                "🎣 Wait 10 seconds for the fish to settle, then watch for bites!",
+                "🎣 Wait 8 seconds for the fish to settle, then watch for bites!",
                 "🐟 The fish swim randomly - watch for one to hit the hook! The fish that bites stays on the hook!"
             ],
             level2: [
@@ -4275,6 +4301,7 @@
         let schoolAreaItemsApplied = { table: false, bookshelf: false, drawer: false };
         let schoolItemsPickedUp = { chair: false, stool: false, eye: false };
         let schoolDraggedItem = null; // Currently dragged item name
+        let schoolAreaKeyShapes = { table: 'circle', bookshelf: 'circle', drawer: 'circle' }; // Each area has its own key shape
 
         // --- Bridge item system for drag-and-drop ---
         let bridgeAreaRequirements = {
@@ -4284,6 +4311,7 @@
         let bridgeAreaItemsApplied = { tree: false, bridge: false };
         let bridgeItemsPickedUp = { ladder: false, boots: false };
         let bridgeDraggedItem = null; // Currently dragged item name
+        let bridgeAreaKeyShapes = { tree: 'circle', bridge: 'circle' }; // Each area has its own key shape
 
         // --- House item system for drag-and-drop ---
         let houseAreaRequirements = {
@@ -4294,6 +4322,7 @@
         let houseAreaItemsApplied = { bed: false, table: false, couch: false };
         let houseItemsPickedUp = { star: false, book: false, pillow: false };
         let houseDraggedItem = null; // Currently dragged item name
+        let houseAreaKeyShapes = { bed: 'circle', table: 'circle', couch: 'circle' }; // Each area has its own key shape
 
         // --- Barn item system for drag-and-drop ---
         let barnAreaRequirements = {
@@ -4303,6 +4332,7 @@
         let barnAreaItemsApplied = { hay: false, foodContainer: false };
         let barnItemsPickedUp = { hay1: false, sack: false };
         let barnDraggedItem = null; // Currently dragged item name
+        let barnAreaKeyShapes = { hay: 'circle', foodContainer: 'circle' }; // Each area has its own key shape
 
         // --- Town Hall item system for drag-and-drop ---
         let townHallAreaRequirements = {
@@ -4313,6 +4343,7 @@
         let townHallAreaItemsApplied = { rightDoor: false, leftDoor: false, middleDoor: false };
         let townHallItemsPickedUp = { leftKey: false, middleKey: false, rightKey: false };
         let townHallDraggedItem = null; // Currently dragged item name
+        let townHallAreaKeyShapes = { rightDoor: 'circle', leftDoor: 'circle', middleDoor: 'circle' }; // Each area has its own key shape
 
         // --- Level 3 (havey waley) context ---
         let jars = [];
@@ -4751,6 +4782,13 @@
             subTreasureFound = false;
             currentTreasureSource = `school-${areaType}`;
             
+            // Randomize the key shape for this specific area every time it's entered
+            const shapes = ['circle', 'square', 'triangle', 'star', 'plus'];
+            schoolAreaKeyShapes[areaType] = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            // Set currentKeyShape based on this specific area's assigned key shape
+            currentKeyShape = schoolAreaKeyShapes[areaType];
+            
             // Generate random treasure position for sub-interior
             if (areaType === 'bookshelf') {
                 const bookshelfPositions = [
@@ -4801,6 +4839,48 @@
                 // Proceed to multiplication problem
                 treasureProblem = generateProblem(2);
                 treasureAttempts = 3;
+                
+                // Generate clue for the area-specific key shape
+                const shapeClues = {
+                    'circle': [
+                        'smooth and round like a full moon',
+                        'endless curve, no corners at all',
+                        'a perfect ring, rolls forever',
+                        'rounded and has no edges',
+                        'shaped like a wheel'
+                    ],
+                    'square': [
+                        'four equal sides, sharp corners',
+                        'rigid and boxy, stands firm',
+                        'like a castle block, right angles',
+                        'square as a chessboard tile',
+                        'even edges, four corners'
+                    ],
+                    'triangle': [
+                        'three sides, pointy at the top',
+                        'pyramid silhouette, three corners',
+                        'like a mountain peak, triangular base',
+                        'three edges, sharp and bold',
+                        'the shape of an arrowhead'
+                    ],
+                    'star': [
+                        'five points, shines bright',
+                        'like a fallen star, multi-pointed',
+                        'twinkling shape with five rays',
+                        'a celestial symbol, points outward',
+                        'starfish shape, five arms'
+                    ],
+                    'plus': [
+                        'cross shape, arms of equal length',
+                        'like a plus sign, four extensions',
+                        'meeting at the center, four ways',
+                        'the shape of addition, symmetrical cross',
+                        'a perfect intersection'
+                    ]
+                };
+                const cluesArray = shapeClues[currentKeyShape] || ['hidden in plain sight'];
+                mapClue = cluesArray[Math.floor(Math.random() * cluesArray.length)];
+                
                 subTreasureFound = false;
                 currentSubInterior = null;
                 // Keep currentBuilding set so player stays in the building
@@ -4821,6 +4901,13 @@
             currentHouseSubInterior = areaType;
             houseSubTreasureFound = false;
             currentTreasureSource = `house-${areaType}`;
+            
+            // Randomize the key shape for this specific area every time it's entered
+            const shapes = ['circle', 'square', 'triangle', 'star', 'plus'];
+            houseAreaKeyShapes[areaType] = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            // Set currentKeyShape based on this specific area's assigned key shape
+            currentKeyShape = houseAreaKeyShapes[areaType];
             
             // Generate random treasure position for house sub-interior
             if (areaType === 'couch') {
@@ -4868,6 +4955,48 @@
                 if (discoveryMsg) discoveryMsg.remove();
                 treasureProblem = generateProblem(2);
                 treasureAttempts = 3;
+                
+                // Generate clue for the area-specific key shape
+                const shapeClues = {
+                    'circle': [
+                        'smooth and round like a full moon',
+                        'endless curve, no corners at all',
+                        'a perfect ring, rolls forever',
+                        'rounded and has no edges',
+                        'shaped like a wheel'
+                    ],
+                    'square': [
+                        'four equal sides, sharp corners',
+                        'rigid and boxy, stands firm',
+                        'like a castle block, right angles',
+                        'square as a chessboard tile',
+                        'even edges, four corners'
+                    ],
+                    'triangle': [
+                        'three sides, pointy at the top',
+                        'pyramid silhouette, three corners',
+                        'like a mountain peak, triangular base',
+                        'three edges, sharp and bold',
+                        'the shape of an arrowhead'
+                    ],
+                    'star': [
+                        'five points, shines bright',
+                        'like a fallen star, multi-pointed',
+                        'twinkling shape with five rays',
+                        'a celestial symbol, points outward',
+                        'starfish shape, five arms'
+                    ],
+                    'plus': [
+                        'cross shape, arms of equal length',
+                        'like a plus sign, four extensions',
+                        'meeting at the center, four ways',
+                        'the shape of addition, symmetrical cross',
+                        'a perfect intersection'
+                    ]
+                };
+                const cluesArray = shapeClues[currentKeyShape] || ['hidden in plain sight'];
+                mapClue = cluesArray[Math.floor(Math.random() * cluesArray.length)];
+                
                 houseSubTreasureFound = false;
                 currentHouseSubInterior = null;
                 // Keep currentBuilding set so player stays in the building
@@ -4887,6 +5016,13 @@
             currentBridgeSubInterior = areaType;
             bridgeSubTreasureFound = false;
             currentTreasureSource = `bridge-${areaType}`;
+            
+            // Randomize the key shape for this specific area every time it's entered
+            const shapes = ['circle', 'square', 'triangle', 'star', 'plus'];
+            bridgeAreaKeyShapes[areaType] = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            // Set currentKeyShape based on this specific area's assigned key shape
+            currentKeyShape = bridgeAreaKeyShapes[areaType];
             
             // Generate random treasure position for bridge sub-interior
             if (areaType === 'tree') {
@@ -4927,6 +5063,48 @@
                 if (discoveryMsg) discoveryMsg.remove();
                 treasureProblem = generateProblem(2);
                 treasureAttempts = 3;
+                
+                // Generate clue for the area-specific key shape
+                const shapeClues = {
+                    'circle': [
+                        'smooth and round like a full moon',
+                        'endless curve, no corners at all',
+                        'a perfect ring, rolls forever',
+                        'rounded and has no edges',
+                        'shaped like a wheel'
+                    ],
+                    'square': [
+                        'four equal sides, sharp corners',
+                        'rigid and boxy, stands firm',
+                        'like a castle block, right angles',
+                        'square as a chessboard tile',
+                        'even edges, four corners'
+                    ],
+                    'triangle': [
+                        'three sides, pointy at the top',
+                        'pyramid silhouette, three corners',
+                        'like a mountain peak, triangular base',
+                        'three edges, sharp and bold',
+                        'the shape of an arrowhead'
+                    ],
+                    'star': [
+                        'five points, shines bright',
+                        'like a fallen star, multi-pointed',
+                        'twinkling shape with five rays',
+                        'a celestial symbol, points outward',
+                        'starfish shape, five arms'
+                    ],
+                    'plus': [
+                        'cross shape, arms of equal length',
+                        'like a plus sign, four extensions',
+                        'meeting at the center, four ways',
+                        'the shape of addition, symmetrical cross',
+                        'a perfect intersection'
+                    ]
+                };
+                const cluesArray = shapeClues[currentKeyShape] || ['hidden in plain sight'];
+                mapClue = cluesArray[Math.floor(Math.random() * cluesArray.length)];
+                
                 bridgeSubTreasureFound = false;
                 currentBridgeSubInterior = null;
                 // Keep currentBuilding set so player stays in the building
@@ -4946,6 +5124,13 @@
             currentBarnSubInterior = areaType;
             barnSubTreasureFound = false;
             currentTreasureSource = `barn-${areaType}`;
+            
+            // Randomize the key shape for this specific area every time it's entered
+            const shapes = ['circle', 'square', 'triangle', 'star', 'plus'];
+            barnAreaKeyShapes[areaType] = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            // Set currentKeyShape based on this specific area's assigned key shape
+            currentKeyShape = barnAreaKeyShapes[areaType];
             
             // Generate random treasure position for barn sub-interior
             if (areaType === 'hay') {
@@ -4986,6 +5171,48 @@
                 if (discoveryMsg) discoveryMsg.remove();
                 treasureProblem = generateProblem(2);
                 treasureAttempts = 3;
+                
+                // Generate clue for the area-specific key shape
+                const shapeClues = {
+                    'circle': [
+                        'smooth and round like a full moon',
+                        'endless curve, no corners at all',
+                        'a perfect ring, rolls forever',
+                        'rounded and has no edges',
+                        'shaped like a wheel'
+                    ],
+                    'square': [
+                        'four equal sides, sharp corners',
+                        'rigid and boxy, stands firm',
+                        'like a castle block, right angles',
+                        'square as a chessboard tile',
+                        'even edges, four corners'
+                    ],
+                    'triangle': [
+                        'three sides, pointy at the top',
+                        'pyramid silhouette, three corners',
+                        'like a mountain peak, triangular base',
+                        'three edges, sharp and bold',
+                        'the shape of an arrowhead'
+                    ],
+                    'star': [
+                        'five points, shines bright',
+                        'like a fallen star, multi-pointed',
+                        'twinkling shape with five rays',
+                        'a celestial symbol, points outward',
+                        'starfish shape, five arms'
+                    ],
+                    'plus': [
+                        'cross shape, arms of equal length',
+                        'like a plus sign, four extensions',
+                        'meeting at the center, four ways',
+                        'the shape of addition, symmetrical cross',
+                        'a perfect intersection'
+                    ]
+                };
+                const cluesArray = shapeClues[currentKeyShape] || ['hidden in plain sight'];
+                mapClue = cluesArray[Math.floor(Math.random() * cluesArray.length)];
+                
                 barnSubTreasureFound = false;
                 currentBarnSubInterior = null;
                 // Keep currentBuilding set so player stays in the building
@@ -5005,6 +5232,13 @@
             currentTownHallSubInterior = areaType;
             townHallSubTreasureFound = false;
             currentTreasureSource = `townhall-${areaType}`;
+            
+            // Randomize the key shape for this specific area every time it's entered
+            const shapes = ['circle', 'square', 'triangle', 'star', 'plus'];
+            townHallAreaKeyShapes[areaType] = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            // Set currentKeyShape based on this specific area's assigned key shape
+            currentKeyShape = townHallAreaKeyShapes[areaType];
             
             // Generate random treasure position for town hall sub-interior
             if (areaType === 'leftDoor') {
@@ -5052,6 +5286,48 @@
                 if (discoveryMsg) discoveryMsg.remove();
                 treasureProblem = generateProblem(2);
                 treasureAttempts = 3;
+                
+                // Generate clue for the area-specific key shape
+                const shapeClues = {
+                    'circle': [
+                        'smooth and round like a full moon',
+                        'endless curve, no corners at all',
+                        'a perfect ring, rolls forever',
+                        'rounded and has no edges',
+                        'shaped like a wheel'
+                    ],
+                    'square': [
+                        'four equal sides, sharp corners',
+                        'rigid and boxy, stands firm',
+                        'like a castle block, right angles',
+                        'square as a chessboard tile',
+                        'even edges, four corners'
+                    ],
+                    'triangle': [
+                        'three sides, pointy at the top',
+                        'pyramid silhouette, three corners',
+                        'like a mountain peak, triangular base',
+                        'three edges, sharp and bold',
+                        'the shape of an arrowhead'
+                    ],
+                    'star': [
+                        'five points, shines bright',
+                        'like a fallen star, multi-pointed',
+                        'twinkling shape with five rays',
+                        'a celestial symbol, points outward',
+                        'starfish shape, five arms'
+                    ],
+                    'plus': [
+                        'cross shape, arms of equal length',
+                        'like a plus sign, four extensions',
+                        'meeting at the center, four ways',
+                        'the shape of addition, symmetrical cross',
+                        'a perfect intersection'
+                    ]
+                };
+                const cluesArray = shapeClues[currentKeyShape] || ['hidden in plain sight'];
+                mapClue = cluesArray[Math.floor(Math.random() * cluesArray.length)];
+                
                 townHallSubTreasureFound = false;
                 currentTownHallSubInterior = null;
                 // Keep currentBuilding set so player stays in the building
@@ -5200,6 +5476,8 @@
                     hardAttempts = 3;
                     hardHintActive = false;
                     hardHintContent = '';
+                    jars = [];
+                    openedJars = [];
                     renderLevel3();
                 }
             } else {
@@ -5229,6 +5507,8 @@
                         currentRunDias = 0;
                         hardHintActive = false;
                         hardHintContent = '';
+                        jars = [];
+                        openedJars = [];
                     }
                 }
             }
@@ -7859,6 +8139,11 @@
                         discoveredCells.push(idx);
                         currentBuilding = idx;
                         
+                        // Initialize random key shapes for each house area when house is clicked
+                        if (idx === 4) {
+                            console.log('🏡 House entered');
+                        }
+                        
                         const shapeClues = {
                             'circle': [
                                 'smooth and round like a full moon',
@@ -8379,7 +8664,7 @@
                 });
                 fishHtml += '</div>';
                 cont.innerHTML = `<div class="fishing-scene">${fishCountText}<div class="fisher-area"><div class="fisher-character"><div class="fisher-img"><img src="${char ? char.image : 'images/tan.png'}" alt="${selectedCharacter}" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2280%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2245%22%20fill%3D%22%23ffaa33%22%20stroke%3D%22gold%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2265%22%20font-size%3D%2250%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3E${char ? char.name.charAt(0).toUpperCase() : '?'}%3C%2Ftext%3E%3C%2Fsvg%3E'"></div></div><div class="fishing-rod"><img src="images/rod.png" class="rod-img" alt="fishing rod" onerror="this.style.display='none';"><div class="fishing-line"><div class="fishing-hook"></div><div class="hook-collision-area"></div></div></div></div>${fishHtml}</div>`;
-                if (availableFish.length > 0) startDelayTimeout = setTimeout(() => startFishingAfterDelay(), 15000);
+                if (availableFish.length > 0) startDelayTimeout = setTimeout(() => startFishingAfterDelay(), 8000);
             } else {
                 setPassiveMsg(1, '');
                 let nelHint = (selectedCharacter === 'nel' && Math.random() < 0.5) ? ` (last digit: ${fishingProblem.answer % 10})` : '';
@@ -8456,18 +8741,48 @@
             const allJarsOpened = openedJars.every(opened => opened === true);
             if (allJarsOpened && !bombTriggered && !hardProblem) {
                 playSound('sfxLevelComplete');
-                cont.innerHTML = `<div class="bomb-scene"><div class="all-opened-message" style="background:#4a2a5a; border-radius:60px; padding:30px; margin:20px 0; border:8px solid gold; text-align:center;"><h2 style="font-size:3rem; color:gold;">🎉 ALL POTS OPENED! 🎉</h2><p style="font-size:2rem; color:white;">You've discovered everything in this round!</p><div class="dias-counter">💎 total collected: ${currentRunDias}</div><div class="play-again-btn" id="playAgainJars">🔄 PLAY AGAIN</div></div></div>`;
+                cont.innerHTML = `<div class="bomb-scene"><div class="all-opened-message" style="background:#4a2a5a; border-radius:60px; padding:30px; margin:20px 0; border:8px solid gold; text-align:center;"><h2 style="font-size:3rem; color:gold;">🎉 ALL POTS OPENED! 🎉</h2><p style="font-size:2rem; color:white;">You've discovered everything in this round!</p><div class="dias-counter">💎 total collected: ${currentRunDias}</div>${currentRunDias > 0 ? '<button class="claim-btn" id="claimAllDiasBtn">💰 CLAIM ALL</button>' : ''}<div class="play-again-btn" id="playAgainJars">🔄 PLAY AGAIN</div></div></div>`;
                 document.getElementById('playAgainJars')?.addEventListener('click', () => { playSound('sfxButton'); jars = []; openedJars = []; currentRunDias = 0; bombTriggered = false; hardProblem = null; hardAttempts = 3; hardHintActive = false; hardHintContent = ''; showCharacterOverlay(3, 'normal'); renderLevel3(); });
+                
+                // Add claim button event listener (only if button exists)
+                if (currentRunDias > 0) {
+                    document.getElementById('claimAllDiasBtn')?.addEventListener('click', () => {
+                        playSound('sfxDiamond');
+                        dias += currentRunDias;
+                        updateDias();
+                        alert(`💎 Claimed ${currentRunDias} dias! Total dias: ${dias}`);
+                        // Reset the pots
+                        jars = [];
+                        openedJars = [];
+                        currentRunDias = 0;
+                        renderLevel3();
+                    });
+                }
                 return;
             }
             if (!bombTriggered && !hardProblem) {
-                let jarsHtml = `<div class="bomb-scene"><div class="jar-field"><div class="dias-counter">💎 this run: ${currentRunDias}</div><div class="jar-grid-3x3">`;
+                let jarsHtml = `<div class="bomb-scene"><div class="jar-field"><div class="dias-counter">💎 this run: ${currentRunDias}</div>${currentRunDias > 0 ? '<button class="claim-btn" id="claimDiasBtn">💰 CLAIM</button>' : ''}<div class="jar-grid-3x3">`;
                 for (let i = 0; i < 9; i++) { let display = openedJars[i] ? (jars[i] === 'dias' ? '💎' : '💣') : '🏺'; jarsHtml += `<div class="jar ${openedJars[i] ? 'opened' : ''}" data-idx="${i}">${display}</div>`; }
                 jarsHtml += '</div>';
                 if (currentRunDias === 5) jarsHtml += '<div style="color:gold; font-size:2rem; margin-top:15px;" class="jackpot-glow">⚠️ ONE MORE FOR JACKPOT! ⚠️</div>';
                 else if (currentRunDias === 6) jarsHtml += '<div style="color:gold; font-size:2rem; margin-top:15px;" class="jackpot-glow">🎉 JACKPOT READY! 🎉</div>';
-                jarsHtml += '</div></div>';
                 cont.innerHTML = jarsHtml;
+                
+                // Add claim button event listener (only if button exists)
+                if (currentRunDias > 0) {
+                    document.getElementById('claimDiasBtn')?.addEventListener('click', () => {
+                        playSound('sfxDiamond');
+                        dias += currentRunDias;
+                        updateDias();
+                        alert(`💎 Claimed ${currentRunDias} dias! Total dias: ${dias}`);
+                        // Reset the pots
+                        jars = [];
+                        openedJars = [];
+                        currentRunDias = 0;
+                        renderLevel3();
+                    });
+                }
+                
                 document.querySelectorAll('.jar').forEach(jar => { jar.addEventListener('click', (e) => { let idx = parseInt(jar.dataset.idx); if (openedJars[idx]) return; openedJars[idx] = true; let content = jars[idx]; if (content === 'dias') { playSound('sfxDiamond'); currentRunDias++; if (currentRunDias === 6) { dias += 30; playSound('sfxJackpot'); alert('✨🎉 JACKPOT! +30 DIAS! 🎉✨'); jars = []; openedJars = []; currentRunDias = 0; } } else { playSound('sfxBombTriggered'); bombTriggered = true; hardProblem = generateProblem(3); hardAttempts = 3; currentRunDias = 0; showCharacterOverlay(3, 'bomb'); } renderLevel3(); }); });
             } else if (hardProblem) {
                 let nelHint = (selectedCharacter === 'nel' && Math.random() < 0.5) ? ` (last digit: ${hardProblem.answer % 10})` : '';
@@ -8517,7 +8832,7 @@
         });
 
         document.getElementById('levelEasyCard').addEventListener('click', () => { if (totalPoints < 0) { alert('🔒 need 0 total points'); return; } playSound('sfxButton'); currentLevel = 1; correctCounter = 0; fishingProblem = null; fishingAttempts = 3; fishCaught = 0; fishingExtraLife = false; fishingHintActive = false; fishingHintContent = ''; fishingHintUsed = false; biteTriggered = false; fishingActive = false; fishingReady = false; hookedFishElement = null; hookedFishIndex = -1; permanentlyCaughtFish = []; escapedFish = []; cleanupFishingGame(); showPage('l1'); showCharacterOverlay(1, 'normal'); renderLevel1(); updateLivesDisplay(); });
-        document.getElementById('levelMediumCard').addEventListener('click', () => { if (totalPoints < 10) { alert('🔒 need 10 total points'); return; } playSound('sfxButton'); currentLevel = 2; correctCounter = 0; treasureProblem = null; treasureAttempts = 3; discoveredCells = []; treasureExtraLife = false; treasureHintActive = false; treasureHintContent = ''; treasureHintUsed = false; currentBuilding = null; currentSubInterior = null; subTreasureFound = false; schoolSubInteriorsCompleted = { table: false, bookshelf: false, drawer: false }; schoolSubInteriorsFailed = { table: false, bookshelf: false, drawer: false }; houseSubInteriorsCompleted = { bed: false, table: false, couch: false }; houseSubInteriorsFailed = { bed: false, table: false, couch: false }; bridgeSubInteriorsCompleted = { tree: false, bridge: false }; bridgeSubInteriorsFailed = { tree: false, bridge: false }; barnSubInteriorsCompleted = { hay: false, foodContainer: false }; barnSubInteriorsFailed = { hay: false, foodContainer: false }; townHallSubInteriorsCompleted = { leftDoor: false, middleDoor: false, rightDoor: false }; townHallSubInteriorsFailed = { leftDoor: false, middleDoor: false, rightDoor: false }; schoolAreaItemsApplied = { table: false, bookshelf: false, drawer: false }; schoolItemsPickedUp = { chair: false, stool: false, eye: false }; schoolDraggedItem = null; bridgeAreaItemsApplied = { tree: false, bridge: false }; bridgeItemsPickedUp = { ladder: false, boots: false }; bridgeDraggedItem = null; houseAreaItemsApplied = { bed: false, table: false, couch: false }; houseItemsPickedUp = { star: false, book: false, pillow: false }; houseDraggedItem = null; barnAreaItemsApplied = { hay: false, foodContainer: false }; barnItemsPickedUp = { hay1: false, sack: false }; barnDraggedItem = null; townHallAreaItemsApplied = { rightDoor: false, leftDoor: false, middleDoor: false }; townHallItemsPickedUp = { leftKey: false, middleKey: false, rightKey: false }; townHallDraggedItem = null; if (treasureProblem) treasureProblem.displayProblem = false; showPage('l2'); showCharacterOverlay(2, 'normal'); renderLevel2(); updateLivesDisplay(); });
+        document.getElementById('levelMediumCard').addEventListener('click', () => { if (totalPoints < 10) { alert('🔒 need 10 total points'); return; } playSound('sfxButton'); currentLevel = 2; correctCounter = 0; treasureProblem = null; treasureAttempts = 3; discoveredCells = []; treasureExtraLife = false; treasureHintActive = false; treasureHintContent = ''; treasureHintUsed = false; currentBuilding = null; currentSubInterior = null; subTreasureFound = false; schoolSubInteriorsCompleted = { table: false, bookshelf: false, drawer: false }; schoolSubInteriorsFailed = { table: false, bookshelf: false, drawer: false }; houseSubInteriorsCompleted = { bed: false, table: false, couch: false }; houseSubInteriorsFailed = { bed: false, table: false, couch: false }; bridgeSubInteriorsCompleted = { tree: false, bridge: false }; bridgeSubInteriorsFailed = { tree: false, bridge: false }; barnSubInteriorsCompleted = { hay: false, foodContainer: false }; barnSubInteriorsFailed = { hay: false, foodContainer: false }; townHallSubInteriorsCompleted = { leftDoor: false, middleDoor: false, rightDoor: false }; townHallSubInteriorsFailed = { leftDoor: false, middleDoor: false, rightDoor: false }; schoolAreaItemsApplied = { table: false, bookshelf: false, drawer: false }; schoolItemsPickedUp = { chair: false, stool: false, eye: false }; schoolDraggedItem = null; schoolAreaKeyShapes = { table: 'circle', bookshelf: 'circle', drawer: 'circle' }; bridgeAreaItemsApplied = { tree: false, bridge: false }; bridgeItemsPickedUp = { ladder: false, boots: false }; bridgeDraggedItem = null; bridgeAreaKeyShapes = { tree: 'circle', bridge: 'circle' }; houseAreaItemsApplied = { bed: false, table: false, couch: false }; houseItemsPickedUp = { star: false, book: false, pillow: false }; houseDraggedItem = null; houseAreaKeyShapes = { bed: 'circle', table: 'circle', couch: 'circle' }; barnAreaItemsApplied = { hay: false, foodContainer: false }; barnItemsPickedUp = { hay1: false, sack: false }; barnDraggedItem = null; barnAreaKeyShapes = { hay: 'circle', foodContainer: 'circle' }; townHallAreaItemsApplied = { rightDoor: false, leftDoor: false, middleDoor: false }; townHallItemsPickedUp = { leftKey: false, middleKey: false, rightKey: false }; townHallDraggedItem = null; townHallAreaKeyShapes = { rightDoor: 'circle', leftDoor: 'circle', middleDoor: 'circle' }; if (treasureProblem) treasureProblem.displayProblem = false; showPage('l2'); showCharacterOverlay(2, 'normal'); renderLevel2(); updateLivesDisplay(); });
         document.getElementById('levelHardCard').addEventListener('click', () => { if (totalPoints < 20) { alert('🔒 need 20 total points'); return; } playSound('sfxButton'); currentLevel = 3; correctCounter = 0; jars = []; openedJars = []; currentRunDias = 0; bombTriggered = false; hardProblem = null; hardAttempts = 3; hardExtraLife = false; hardHintActive = false; hardHintContent = ''; hardHintUsed = false; showPage('l3'); showCharacterOverlay(3, 'normal'); renderLevel3(); updateLivesDisplay(); });
 
         function renderShopPage() {
