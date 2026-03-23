@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
     <title>MultiPlay · prismatic edition · +more SFX</title>
     <style>
         /* ========== ORIGINAL DESIGN – COLORFUL OVERLAY ========== */
@@ -1297,6 +1298,234 @@
             50% { text-shadow: 0 0 30px orange, 0 0 30px cyan; }
         }
 
+        /* Mobile styles for shop */
+        @media (max-width: 768px) {
+            .shop-panel {
+                padding: 20px 15px;
+                border-radius: 40px;
+            }
+
+            .shop-card {
+                width: 160px;
+                padding: 15px 8px 14px;
+                font-size: 1.2rem;
+                border-radius: 30px 15px 15px 30px;
+            }
+
+            .shop-avatar {
+                width: 70px;
+                height: 70px;
+                margin-bottom: 8px;
+            }
+
+            .shop-avatar img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .shop-ability {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+                margin: 8px 4px;
+            }
+
+            .price-tag {
+                font-size: 1.1rem;
+                padding: 6px 10px;
+                margin: 6px 0;
+            }
+
+            .buy-shop-btn {
+                padding: 8px 20px;
+                font-size: 1.2rem;
+                margin: 6px 0;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .treasure-map {
+                padding: 15px;
+                border-radius: 40px;
+                margin: 15px 0;
+            }
+
+            .map-grid {
+                gap: 12px;
+                margin: 10px 0;
+            }
+
+            .map-cell {
+                padding: 15px 3px;
+                font-size: 1.5rem;
+                border-radius: 25px;
+            }
+
+            .treasure-chest-area {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+                border-radius: 20px;
+            }
+
+            .key {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+                border-radius: 20px;
+            }
+
+            .key.triangle-key {
+                font-size: 2.5rem;
+            }
+
+            .treasure-clue {
+                padding: 12px;
+                font-size: 1.4rem;
+                border-radius: 40px;
+                margin-bottom: 15px;
+            }
+
+            .treasure-progress {
+                font-size: 1.5rem;
+                padding: 8px 20px;
+                border-radius: 40px;
+                margin: 8px 0;
+            }
+
+            .jar-field {
+                padding: 20px 15px;
+                border-radius: 50px;
+                margin: 10px 0;
+            }
+
+            .jar-grid-3x3 {
+                gap: 15px;
+                margin: 15px auto;
+                max-width: 350px;
+            }
+
+            .jar {
+                width: 90px;
+                height: 110px;
+                font-size: 3rem;
+                border-radius: 25% 25% 15% 15%;
+            }
+
+            .dias-counter {
+                padding: 10px 20px;
+                font-size: 1.6rem;
+                border-radius: 40px;
+                margin: 8px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .shop-panel {
+                padding: 15px 10px;
+            }
+
+            .shop-card {
+                width: 140px;
+                padding: 12px 6px 10px;
+                font-size: 1rem;
+            }
+
+            .shop-avatar {
+                width: 60px;
+                height: 60px;
+            }
+
+            .shop-avatar img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .shop-ability {
+                font-size: 0.7rem;
+                padding: 4px 6px;
+                margin: 6px 3px;
+            }
+
+            .price-tag {
+                font-size: 1rem;
+                padding: 4px 8px;
+            }
+
+            .buy-shop-btn {
+                padding: 6px 16px;
+                font-size: 1rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .treasure-map {
+                padding: 10px;
+                border-radius: 30px;
+            }
+
+            .map-grid {
+                gap: 8px;
+            }
+
+            .map-cell {
+                padding: 10px 2px;
+                font-size: 1.2rem;
+                border-radius: 20px;
+            }
+
+            .treasure-chest-area {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .key {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .key.triangle-key {
+                font-size: 2rem;
+            }
+
+            .treasure-clue {
+                padding: 8px;
+                font-size: 1.2rem;
+                border-radius: 30px;
+            }
+
+            .treasure-progress {
+                font-size: 1.3rem;
+                padding: 6px 16px;
+            }
+
+            .jar-field {
+                padding: 15px 10px;
+                border-radius: 40px;
+            }
+
+            .jar-grid-3x3 {
+                gap: 10px;
+                max-width: 280px;
+            }
+
+            .jar {
+                width: 70px;
+                height: 85px;
+                font-size: 2.2rem;
+            }
+
+            .dias-counter {
+                padding: 8px 16px;
+                font-size: 1.4rem;
+            }
+        }
+
         .play-again-btn {
             background: #ffb347;
             border: 6px solid #aa6f2c;
@@ -1360,23 +1589,10 @@
             overflow: hidden;
         }
         
-        .book-spine {
-            position: absolute;
-            left: 10px;
-            top: 0;
-            width: 20px;
-            height: 100%;
-            background: linear-gradient(to right, #8b5a2b, #c49a6c, #8b5a2b);
-            border-radius: 10px 0 0 10px;
-            box-shadow: -5px 0 10px rgba(0,0,0,0.3);
-            z-index: 10;
-        }
-        
         .book-pages {
             position: relative;
             width: 100%;
             min-height: 500px;
-            margin-left: 30px;
             overflow: hidden;
             border-radius: 0 20px 20px 0;
         }
@@ -1392,13 +1608,13 @@
         .book-page {
             min-width: 100%;
             min-height: 500px;
-            background: #ffe8d6;
+            background: rgba(75, 35, 90, 0.9);
+            backdrop-filter: blur(8px);
             border-radius: 0 30px 30px 0;
             padding: 35px 40px;
-            box-shadow: 0 20px 30px rgba(0,0,0,0.5), inset 0 0 20px #b87333;
-            border: 4px solid #c49a6c;
-            background-image: linear-gradient(145deg, #fff1e0, #f5d5b0);
-            color: #2c1810;
+            box-shadow: inset 0 0 50px #ffa05e, 0 18px 18px #21002b;
+            border: 3px solid #ffb27a;
+            color: #fef6d8;
             font-size: 1.6rem;
             line-height: 1.6;
             overflow-y: auto;
@@ -1656,6 +1872,166 @@
         .hint-btn:active {
             transform: translateY(5px);
             box-shadow: 0 3px 0 #9b3f6b, 0 5px 15px black;
+        }
+
+        /* Mobile styles for help modal */
+        @media (max-width: 768px) {
+            .help-modal {
+                padding: 15px;
+                margin: 15px 0;
+                border-radius: 30px;
+                font-size: 1.2rem;
+                min-height: 400px;
+            }
+
+            .book-container {
+                min-height: 350px;
+                padding: 15px;
+                border-radius: 20px;
+            }
+
+            .book-pages {
+                min-height: 300px;
+                margin-left: 20px;
+            }
+
+            .book-page {
+                min-height: 300px;
+                padding: 20px;
+                border-radius: 0 15px 15px 0;
+            }
+
+            .book-page-title {
+                font-size: 1.6rem;
+                margin-bottom: 10px;
+                padding-bottom: 8px;
+            }
+
+            .book-page-title span {
+                font-size: 2rem;
+            }
+
+            .book-section {
+                padding: 10px 15px;
+                margin-bottom: 10px;
+                border-radius: 0 20px 20px 0;
+            }
+
+            .book-section h3 {
+                font-size: 1.4rem;
+                margin-bottom: 8px;
+            }
+
+            .book-section li {
+                font-size: 1.2rem;
+                margin: 8px 0;
+            }
+
+            .book-nav-btn {
+                font-size: 1.2rem;
+                padding: 8px 20px;
+                min-width: 100px;
+            }
+
+            .close-book-btn {
+                font-size: 1.4rem;
+                padding: 10px 30px;
+                margin-top: 15px;
+            }
+
+            .page-number {
+                font-size: 1.1rem;
+                padding: 4px 12px;
+                bottom: 10px;
+                right: 20px;
+            }
+
+            .fish-hint-row {
+                font-size: 1.6rem;
+                padding: 6px 12px;
+            }
+
+            .fish-plus {
+                font-size: 1.8rem;
+            }
+
+            .math-row {
+                font-size: 1.4rem;
+            }
+
+            .distributive-row {
+                font-size: 1.4rem;
+            }
+
+            .hint-btn {
+                font-size: 1.2rem;
+                padding: 8px 20px;
+                margin: 8px 3px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .help-modal {
+                padding: 10px;
+                margin: 10px 0;
+                font-size: 1rem;
+                min-height: 300px;
+            }
+
+            .book-container {
+                min-height: 250px;
+                padding: 10px;
+            }
+
+            .book-pages {
+                min-height: 200px;
+                margin-left: 15px;
+            }
+
+            .book-page {
+                min-height: 200px;
+                padding: 15px;
+            }
+
+            .book-page-title {
+                font-size: 1.3rem;
+            }
+
+            .book-page-title span {
+                font-size: 1.6rem;
+            }
+
+            .book-section {
+                padding: 8px 12px;
+            }
+
+            .book-section h3 {
+                font-size: 1.2rem;
+            }
+
+            .book-section li {
+                font-size: 1rem;
+                margin: 6px 0;
+            }
+
+            .book-nav-btn {
+                font-size: 1rem;
+                padding: 6px 16px;
+                min-width: 80px;
+            }
+
+            .close-book-btn {
+                font-size: 1.2rem;
+                padding: 8px 25px;
+            }
+
+            .fish-hint-row {
+                font-size: 1.3rem;
+            }
+
+            .fish-plus {
+                font-size: 1.4rem;
+            }
         }
         
         .hint-btn.disabled {
@@ -1985,6 +2361,26 @@
             pointer-events: none;
             border: 3px solid rgba(76, 175, 80, 0.5);
             background: rgba(76, 175, 80, 0.2);
+        }
+
+        /* Landscape mode: always show building hotspots highlights instead of hover-only */
+        @media (orientation: landscape) {
+            .building-hotspot,
+            .building-hotspot.discovered {
+                border: 3px solid rgba(255, 215, 0, 0.8);
+                background: rgba(255, 215, 0, 0.18);
+                box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+                transform: none;
+            }
+
+            .building-hotspot:hover {
+                border: 3px solid rgba(255, 215, 0, 0.8);
+                background: rgba(255, 215, 0, 0.18);
+                box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+                transform: none;
+            }
+
+            
         }
         
         .building-hotspot.discovered:hover {
@@ -2741,130 +3137,154 @@
         }
         
         .character-card {
-            background: linear-gradient(145deg, #ffd966, #ffae42, #ff6b9c);
-            border-radius: 80px;
-            padding: 40px 60px;
-            border: 8px solid gold;
-            box-shadow: 0 30px 0 #8f6330, 0 40px 50px black;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff3cd;
+            border: 4px solid #ff9800;
+            border-radius: 20px;
+            padding: 30px 40px;
+            z-index: 1000;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            max-width: 600px;
+            gap: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            max-width: 700px;
             width: 90%;
             animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            margin: 20px;
         }
-        
+
         @keyframes popIn {
-            from { 
-                transform: scale(0.5) translateY(-50px); 
-                opacity: 0; 
+            from {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
             }
-            to { 
-                transform: scale(1) translateY(0); 
-                opacity: 1; 
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
             }
         }
-        
+
         .character-card-img {
-            width: 180px;
-            height: 180px;
-            background: rgba(255,255,255,0.3);
-            border-radius: 50%;
-            border: 8px solid white;
-            box-shadow: 0 15px 0 #b8860b, 0 20px 30px black;
-            overflow: hidden;
-            margin-bottom: 20px;
+            flex-shrink: 0;
         }
-        
+
         .character-card-img img {
-            width: 100%;
-            height: 100%;
+            width: 120px;
+            height: 120px;
             object-fit: contain;
-            background: #ffdd99;
+            border-radius: 10px;
         }
-        
+
+        .character-card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+        }
+
         .character-card-speech {
             background: #fff9e6;
-            border-radius: 60px 60px 60px 20px;
-            padding: 30px 40px;
-            border: 6px solid gold;
-            box-shadow: 0 15px 0 #b8860b, 0 20px 30px black;
+            border-radius: 15px;
+            padding: 20px;
+            border: 3px solid #ff9800;
             color: #2c1810;
-            font-size: 2.2rem;
+            font-size: 1.4rem;
             font-weight: 600;
             text-align: center;
-            margin: 20px 0;
-            max-width: 500px;
-            width: 100%;
-            position: relative;
-            line-height: 1.5;
+            margin-bottom: 15px;
+            line-height: 1.4;
         }
-        
-        .character-card-speech:after {
-            content: '';
-            position: absolute;
-            left: 50px;
-            bottom: -25px;
-            width: 0;
-            height: 0;
-            border-left: 25px solid transparent;
-            border-right: 25px solid transparent;
-            border-top: 30px solid gold;
-        }
-        
+
         .character-card-name {
-            font-size: 2.5rem;
-            color: #2c1810;
-            font-weight: 800;
-            text-shadow: 2px 2px 0 #ffd966;
-            margin-top: 10px;
+            font-size: 1.8rem;
+            color: #ff6f00;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
             text-transform: capitalize;
         }
-        
+
         .character-card-ok-btn {
-            background: linear-gradient(145deg, #2ecc71, #27ae60);
-            border: none;
-            border-radius: 60px;
+            align-self: center;
+            padding: 12px 25px;
+            background: #ff9800;
             color: white;
-            font-weight: 800;
-            font-size: 2.2rem;
-            padding: 20px 60px;
-            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 15px 0 #1e8449, 0 10px 25px black;
-            transition: 0.05s linear;
-            border: 4px solid #f1c40f;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            width: 100%;
-            max-width: 300px;
+            transition: all 0.2s ease;
         }
-        
+
+        .character-card-ok-btn:hover {
+            background: #ff7c00;
+            transform: scale(1.05);
+        }
+
         .character-card-ok-btn:active {
-            transform: translateY(8px);
-            box-shadow: 0 7px 0 #1e8449, 0 10px 25px black;
+            transform: scale(0.95);
         }
         
-        @media (max-width: 600px) {
+        /* Mobile responsiveness for character card */
+        @media (max-width: 768px) {
             .character-card {
-                padding: 30px 20px;
+                padding: 20px;
+                gap: 15px;
+                max-width: 90%;
             }
-            
-            .character-card-img {
-                width: 140px;
-                height: 140px;
+
+            .character-card-img img {
+                width: 100px;
+                height: 100px;
             }
-            
+
             .character-card-speech {
-                padding: 20px 25px;
-                font-size: 1.8rem;
+                font-size: 1.2rem;
+                padding: 15px;
             }
-            
+
+            .character-card-name {
+                font-size: 1.5rem;
+            }
+
             .character-card-ok-btn {
-                font-size: 1.8rem;
-                padding: 15px 40px;
+                font-size: 1.1rem;
+                padding: 10px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .character-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .character-card-img {
+                align-self: center;
+            }
+
+            .character-card-img img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .character-card-speech {
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+
+            .character-card-name {
+                font-size: 1.3rem;
+            }
+
+            .character-card-ok-btn {
+                font-size: 1rem;
+                padding: 8px 16px;
             }
         }
 
@@ -2933,6 +3353,356 @@
         @keyframes lastFishPulse {
             0%, 100% { transform: scale(1); box-shadow: 0 5px 0 #8b0000, 0 0 20px red; }
             50% { transform: scale(1.1); box-shadow: 0 5px 0 #8b0000, 0 0 40px orange; }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .game-container {
+                width: 100%;
+                padding: 8px 6px;
+                border-radius: 16px;
+            }
+
+            .top-panel {
+                padding: 4px 12px;
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+                min-height: 36px;
+            }
+
+            .start-button {
+                font-size: 1rem;
+                padding: 8px 20px;
+                min-height: 40px;
+            }
+
+            .mute-btn {
+                font-size: 1rem;
+                padding: 6px 12px;
+                min-width: 50px;
+                min-height: 36px;
+            }
+
+            .back-btn {
+                padding: 4px 16px;
+                font-size: 1rem;
+                min-height: 32px;
+            }
+
+            .level-card {
+                font-size: 0.9rem;
+                padding: 8px;
+                min-height: 60px;
+            }
+
+            .fishing-meter-container {
+                width: 50px;
+                height: 200px;
+                right: 15px;
+            }
+
+            .fishing-meter-bar {
+                width: 25px;
+                height: 130px;
+            }
+
+            .fisher-img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .fishing-rod {
+                width: 80px;
+                height: 80px;
+            }
+
+            .fish-image-swim {
+                width: 50px;
+                height: 50px;
+            }
+
+            /* Remove hover effects on mobile, show labels always */
+            .swimming-fish:hover .fish-label {
+                opacity: 1;
+            }
+
+            /* Make touch targets appropriate size */
+            .swimming-fish {
+                min-width: 50px;
+                min-height: 50px;
+            }
+
+            /* Adjust problem display for mobile */
+            .problem-display {
+                font-size: 1.5rem;
+            }
+
+            .answer-btn {
+                font-size: 1.2rem;
+                padding: 8px 16px;
+                min-height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-container {
+                padding: 6px 4px;
+            }
+
+            .start-title {
+                font-size: 2.5rem;
+            }
+
+            .start-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .top-panel {
+                font-size: 0.8rem;
+                padding: 4px 8px;
+            }
+
+            .btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+
+            .level-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .level-card {
+                font-size: 0.8rem;
+                padding: 8px;
+            }
+        }
+
+        /* Landscape orientation adjustments */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .game-container {
+                padding: 4px;
+                border-radius: 12px;
+            }
+
+            .start-page {
+                min-height: 90vh;
+                padding: 15px;
+            }
+
+            .start-title {
+                font-size: 2rem;
+            }
+
+            .start-subtitle {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+
+            .start-footer {
+                font-size: 1rem;
+            }
+            .start-button {
+                font-size: 1rem;
+                padding: 6px 18px;
+                min-height: 50px;
+                position: absolute;
+                left: 50%;
+                top: 65%;
+                transform: translateX(-50%);
+            }
+
+            .page {
+                min-height: calc(50vh - 60px);
+            }
+
+            .fishing-scene, .underwater-scene, .bomb-scene {
+                min-height: calc(50vh - 80px);
+            }
+            .fish-count-badge {
+                font-size: 0.9rem;
+            }
+            .fish-container {
+                height: 180px;
+            }
+            .fishing-meter-container {
+                width: 50px;
+                height: 200px;
+                right: 10px;
+            }
+            .fish-image-swim {
+                width: 60px;
+                height: 60px;
+            }
+            .fishing-hook {
+                width: 13px;
+                height: 13px;
+            }
+            .fisher-img {
+                width: 60px;
+                height: 60px;
+            }
+            .fisher-character {
+                width: 60px;
+                height: 60px;
+            }
+            .fishing-rod {
+                width: 80px;
+                height: 80px;
+            }
+            .fishing-line {
+                left: 100%;
+                width: 2px;
+                height: 190px;
+            }
+            .click-counter {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            .fisher-area {
+                margin-bottom: 15px;
+            }
+            .jar {
+                width: 100px;
+                height: 100px;
+            }
+            .dias-counter {
+                font-size: 1.3rem;
+                
+            }
+            .treasure-progress {
+                font-size: 1rem;
+            }
+            .ready-message {
+                font-size: 0.8rem;
+            }
+            .top-panel {
+                padding: 2px 8px;
+                font-size: 0.8rem;
+            }
+            .help-btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+                min-height: 32px;
+            }
+            .mute-btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+                min-width: 40px;
+                min-height: 32px;
+            }
+            .btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+                min-height: 32px;
+            }
+
+            .game-container {
+                width: 75%;
+                max-width: 900px;
+            }
+            .book-nav-btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+                height: 50px;
+                min-width: 100px;
+            }
+            .close-book-btn {
+                margin-top: 0px;
+                font-size: 0.8rem;
+                padding: 6px 12px;
+                height: 50px;
+                min-width: 100px;
+            }
+            .movement-instructions {
+                font-size: 1rem;
+                padding: 8px 16px;
+            }
+            .movement-instructions-character img {
+                width: 50px;
+                height: 50px;
+            }
+            .item-image{
+                width: 20px;
+                height: 20px;
+            }
+            .book-nav-btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+                height: 50px;
+                min-width: 100px;
+            }
+            .book-pages{
+                max-height: 300px;
+                min-height: 80px;
+            }
+            .book-page {
+                width: 100%;
+                max-width: 500px;
+                max-height: 300px;
+                min-height: 80px;
+            }
+            .book-container{
+                width: 100%;
+                max-width: 900px;
+                min-height: 100px;
+                padding: 20px;
+            }
+            .help-modal {
+                width: 100%;
+                max-width: 900px;
+                min-height: 100px;
+                padding: 20px;
+            }
+            .lives {
+                margin-left: 10px;
+                font-size: 1rem;
+            }
+            .points-badge {
+                font-size: 1rem;
+                padding: 10px 16px;
+            }
+            .dias-box {
+                font-size: 1rem;
+                padding: 10px 16px;
+                gap: 4px;
+            }
+            .level-grid {
+                margin-top: 5px;
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 6px;
+            }
+
+            .level-card {
+                font-size: 0.9rem;
+                padding: 15px;
+                width: 25%;
+                min-height: 30px;
+            }
+            .page-title {
+                font-size: 1.8rem;
+            }
+            .back-btn {
+                padding: 4px 12px;
+                font-size: 0.8rem;
+                min-height: 50px;
+            }
+            .shop-panel {
+                width: 100%;
+                max-width: 900px;
+                min-height: 400px;
+                padding: 20px;
+            }
+            .shop-card {
+                width: 100%;
+                max-width: 220px;
+                min-height: 50px;
+                padding: 15px;
+            }
         }
     </style>
 </head>
@@ -3018,8 +3788,8 @@
 
     <!-- HOME / LEVEL SELECT -->
     <div id="pageHome" class="page hidden-page">
-        <div style="text-align:center; margin-bottom:20px;">
-            <img src="images/title.png" alt="MULTIPLAY" style="max-width: 80%; height: auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div style="text-align:center;">
+            <img src="images/title.png" alt="MULTIPLAY" style="max-width: 60%; height: auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             
         </div>
         <div id="reselectionArea" class="char-selector-area" style="display:none;">
@@ -3042,7 +3812,6 @@
         <!-- Help content (hidden by default) - NOW BOOK STYLE WITH SLIDE ANIMATION -->
         <div id="helpModal" class="help-modal" style="display: none;">
             <div class="book-container">
-                <div class="book-spine"></div>
                 <div class="book-pages">
                     <div class="page-slider" id="pageSlider">
                         <!-- Page 1 -->
@@ -3056,7 +3825,7 @@
                         <!-- Page 2 -->
                         <div class="book-page" id="page2">
                             <div class="book-page-content">
-                                <img src="images/2.png" alt="Help Page 2" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/2.png" alt="Help Page 2" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">2 / 15</div>
                         </div>
@@ -3064,7 +3833,7 @@
                         <!-- Page 3 -->
                         <div class="book-page" id="page3">
                             <div class="book-page-content">
-                                <img src="images/3.png" alt="Help Page 3" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/3.png" alt="Help Page 3" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">3 / 15</div>
                         </div>
@@ -3072,7 +3841,7 @@
                         <!-- Page 4 -->
                         <div class="book-page" id="page4">
                             <div class="book-page-content">
-                                <img src="images/4.png" alt="Help Page 4" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/4.png" alt="Help Page 4" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">4 / 15</div>
                         </div>
@@ -3080,7 +3849,7 @@
                         <!-- Page 5 -->
                         <div class="book-page" id="page5">
                             <div class="book-page-content">
-                                <img src="images/5.png" alt="Help Page 5" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/5.png" alt="Help Page 5" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">5 / 15</div>
                         </div>
@@ -3088,7 +3857,7 @@
                         <!-- Page 6 -->
                         <div class="book-page" id="page6">
                             <div class="book-page-content">
-                                <img src="images/6.png" alt="Help Page 6" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/6.png" alt="Help Page 6" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">6 / 15</div>
                         </div>
@@ -3096,7 +3865,7 @@
                         <!-- Page 7 -->
                         <div class="book-page" id="page7">
                             <div class="book-page-content">
-                                <img src="images/7.png" alt="Help Page 7" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/7.png" alt="Help Page 7" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">7 / 15</div>
                         </div>
@@ -3104,7 +3873,7 @@
                         <!-- Page 8 -->
                         <div class="book-page" id="page8">
                             <div class="book-page-content">
-                                <img src="images/8.png" alt="Help Page 8" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/8.png" alt="Help Page 8" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">8 / 15</div>
                         </div>
@@ -3112,7 +3881,7 @@
                         <!-- Page 9 -->
                         <div class="book-page" id="page9">
                             <div class="book-page-content">
-                                <img src="images/9.png" alt="Help Page 9" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/9.png" alt="Help Page 9" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">9 / 15</div>
                         </div>
@@ -3120,7 +3889,7 @@
                         <!-- Page 10 -->
                         <div class="book-page" id="page10">
                             <div class="book-page-content">
-                                <img src="images/10.png" alt="Help Page 10" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/10.png" alt="Help Page 10" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">10 / 15</div>
                         </div>
@@ -3128,7 +3897,7 @@
                         <!-- Page 11 -->
                         <div class="book-page" id="page11">
                             <div class="book-page-content">
-                                <img src="images/11.png" alt="Help Page 11" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/11.png" alt="Help Page 11" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">11 / 15</div>
                         </div>
@@ -3136,7 +3905,7 @@
                         <!-- Page 12 -->
                         <div class="book-page" id="page12">
                             <div class="book-page-content">
-                                <img src="images/12.png" alt="Help Page 12" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/12.png" alt="Help Page 12" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">12 / 15</div>
                         </div>
@@ -3144,7 +3913,7 @@
                         <!-- Page 13 -->
                         <div class="book-page" id="page13">
                             <div class="book-page-content">
-                                <img src="images/13.png" alt="Help Page 13" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/13.png" alt="Help Page 13" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">13 / 15</div>
                         </div>
@@ -3152,7 +3921,7 @@
                         <!-- Page 14 -->
                         <div class="book-page" id="page14">
                             <div class="book-page-content">
-                                <img src="images/14.png" alt="Help Page 14" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/14.png" alt="Help Page 14" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">14 / 15</div>
                         </div>
@@ -3160,7 +3929,7 @@
                         <!-- Page 15 -->
                         <div class="book-page" id="page15">
                             <div class="book-page-content">
-                                <img src="images/15.png" alt="Help Page 15" style="width:80%; height:auto; display:block; margin:0 auto;">
+                                <img src="images/15.png" alt="Help Page 15" style="width:100%; height:auto; display:block; margin:0 auto;">
                             </div>
                             <div class="page-number">15 / 15</div>
                         </div>
@@ -3240,6 +4009,8 @@
         
         // Audio state
         let soundEnabled = true;
+        let userInteracted = false;
+        let isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
         let audioElement = document.getElementById('bgMusic');
 
         // Track free hints used per game for nics passive
@@ -3314,8 +4085,8 @@
                 "🐟 The fish swim randomly - watch for one to hit the hook! The fish that bites stays on the hook!"
             ],
             level2: [
-                "🏘️ Click on buildings to explore! Inside, click on the VISIBLE TREASURE CHEST!",
-                "🔍 The treasure chest is now glowing and visible - just click on it to claim your reward!"
+                `🏘️ ${isTouchDevice ? 'Tap' : 'Click'} on buildings to explore! Inside, ${isTouchDevice ? 'tap' : 'click'} on the VISIBLE TREASURE CHEST!`,
+                `🔍 The treasure chest is now glowing and visible - just ${isTouchDevice ? 'tap' : 'click'} on it to claim your reward!`
             ],
             level3: [
                 "💣 Tap jars. Collect 6 💎 for JACKPOT! Hit a bomb? Solve the problem with colorful buttons!",
@@ -3580,7 +4351,7 @@
 
         // --- Audio Functions ---
         function playSound(id) {
-            if (!soundEnabled) return;
+            if (!soundEnabled || !userInteracted) return;
             const sfx = document.getElementById(id);
             if (sfx) {
                 sfx.currentTime = 0;
@@ -3590,26 +4361,27 @@
 
         function initAudio() {
             audioElement.volume = 0.5;
-            let playPromise = audioElement.play();
-            
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    console.log('Audio playing');
-                }).catch(error => {
-                    console.log('Auto-play prevented');
-                    soundEnabled = false;
-                    updateMuteButton();
-                });
+            // Don't auto-play, wait for user interaction
+        }
+
+        function enableAudio() {
+            if (!userInteracted) {
+                userInteracted = true;
+                if (soundEnabled) {
+                    audioElement.play().catch(e => console.log('Audio play failed'));
+                }
             }
         }
         
         function toggleSound() {
             soundEnabled = !soundEnabled;
             
-            if (soundEnabled) {
+            if (soundEnabled && userInteracted) {
                 audioElement.volume = 0.5;
                 audioElement.play();
                 showTemporaryMessage('🎵 Music on');
+            } else if (soundEnabled && !userInteracted) {
+                showTemporaryMessage('🎵 Music on (will play on next interaction)');
             } else {
                 audioElement.pause();
                 showTemporaryMessage('🔇 Music off');
@@ -3670,6 +4442,7 @@
 
         // Start game function
         function startGame() {
+            enableAudio();
             playSound('sfxButton');
             
             // Check if character is already selected
@@ -3753,15 +4526,17 @@
             overlay.innerHTML = `
                 <div class="character-card">
                     <div class="character-card-img">
-                        <img src="${char.image}" alt="${char.name}" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffaa33%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2265%22%20font-size%3D%2260%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3E${char.name.charAt(0).toUpperCase()}%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                        <img src="${char.image}" alt="${char.name}" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffaa33%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2265%22%20font-size%3D%2260%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3E${char.name.charAt(0).toUpperCase()}%3C%2Ftext%3E%3C%2Fsvg%3E'">
                     </div>
-                    <div class="character-card-speech">
-                        ${speech}
+                    <div class="character-card-content">
+                        <div class="character-card-name">
+                            ${char.name}
+                        </div>
+                        <div class="character-card-speech">
+                            ${speech}
+                        </div>
+                        <button class="character-card-ok-btn" id="closeCharOverlay">OK</button>
                     </div>
-                    <div class="character-card-name">
-                        ${char.name}
-                    </div>
-                    <button class="character-card-ok-btn" id="closeCharOverlay">OK</button>
                 </div>
             `;
             
@@ -4961,6 +5736,7 @@
                     // Add drag-and-drop handlers for items
                     const draggableItems = document.querySelectorAll('.school-draggable-item');
                     draggableItems.forEach(item => {
+                        // Desktop drag events
                         item.addEventListener('dragstart', (e) => {
                             schoolDraggedItem = item.getAttribute('data-item');
                             item.classList.add('dragging');
@@ -4970,6 +5746,104 @@
                             item.classList.remove('dragging');
                             schoolDraggedItem = null;
                             // Remove all drag-over states
+                            document.querySelectorAll('.school-clickable-area').forEach(area => {
+                                area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                            });
+                        });
+
+                        // Mobile touch events
+                        let isDragging = false;
+                        let touchStartX, touchStartY;
+
+                        item.addEventListener('touchstart', (e) => {
+                            e.preventDefault();
+                            isDragging = true;
+                            schoolDraggedItem = item.getAttribute('data-item');
+                            item.classList.add('dragging');
+                            const touch = e.touches[0];
+                            touchStartX = touch.clientX;
+                            touchStartY = touch.clientY;
+                        });
+
+                        item.addEventListener('touchmove', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            const touch = e.touches[0];
+                            const currentX = touch.clientX;
+                            const currentY = touch.clientY;
+
+                            // Check if touch is over a drop area
+                            const areas = document.querySelectorAll('.school-clickable-area');
+                            let overValidArea = false;
+
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (currentX >= rect.left && currentX <= rect.right &&
+                                    currentY >= rect.top && currentY <= rect.bottom) {
+                                    const requiredItem = schoolAreaRequirements[area.getAttribute('data-area')];
+                                    if (schoolDraggedItem === requiredItem) {
+                                        area.classList.add('drag-over-valid');
+                                        area.classList.remove('drag-over-invalid');
+                                        overValidArea = true;
+                                    } else {
+                                        area.classList.add('drag-over-invalid');
+                                        area.classList.remove('drag-over-valid');
+                                    }
+                                } else {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                }
+                            });
+                        });
+
+                        item.addEventListener('touchend', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            isDragging = false;
+                            item.classList.remove('dragging');
+
+                            const touch = e.changedTouches[0];
+                            const endX = touch.clientX;
+                            const endY = touch.clientY;
+
+                            // Check if dropped on a valid area
+                            const areas = document.querySelectorAll('.school-clickable-area');
+                            let droppedOnValidArea = false;
+
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (endX >= rect.left && endX <= rect.right &&
+                                    endY >= rect.top && endY <= rect.bottom) {
+                                    const areaType = area.getAttribute('data-area');
+                                    const requiredItem = schoolAreaRequirements[areaType];
+
+                                    if (schoolDraggedItem === requiredItem) {
+                                        // Correct item dropped on correct area
+                                        schoolAreaItemsApplied[areaType] = true;
+                                        playSound('sfxSuccess');
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                        area.classList.add('item-applied');
+                                        // Add checkmark indicator
+                                        if (!area.querySelector('.school-item-indicator')) {
+                                            const indicator = document.createElement('span');
+                                            indicator.className = 'school-item-indicator';
+                                            indicator.textContent = '✓';
+                                            area.appendChild(indicator);
+                                        }
+                                        renderLevel2(); // Refresh to show the change
+                                        enterSubInterior(areaType); // Automatically open the area
+                                        droppedOnValidArea = true;
+                                    } else {
+                                        // Wrong item
+                                        playSound('sfxError');
+                                        area.classList.remove('drag-over-valid');
+                                        area.classList.add('drag-over-invalid');
+                                        droppedOnValidArea = true;
+                                    }
+                                }
+                            });
+
+                            // Clean up
+                            schoolDraggedItem = null;
                             document.querySelectorAll('.school-clickable-area').forEach(area => {
                                 area.classList.remove('drag-over-valid', 'drag-over-invalid');
                             });
@@ -5026,6 +5900,97 @@
                                 draggableItem.classList.remove('dragging');
                                 schoolDraggedItem = null;
                                 // Remove all drag-over states
+                                document.querySelectorAll('.school-clickable-area').forEach(area => {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                });
+                            });
+
+                            // Add touch support for mobile
+                            let isDragging = false;
+                            let touchStartX, touchStartY;
+
+                            draggableItem.addEventListener('touchstart', (e) => {
+                                e.preventDefault();
+                                isDragging = true;
+                                schoolDraggedItem = itemType;
+                                draggableItem.classList.add('dragging');
+                                const touch = e.touches[0];
+                                touchStartX = touch.clientX;
+                                touchStartY = touch.clientY;
+                            });
+
+                            draggableItem.addEventListener('touchmove', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                const touch = e.touches[0];
+                                const currentX = touch.clientX;
+                                const currentY = touch.clientY;
+
+                                // Check if touch is over a drop area
+                                const areas = document.querySelectorAll('.school-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (currentX >= rect.left && currentX <= rect.right &&
+                                        currentY >= rect.top && currentY <= rect.bottom) {
+                                        const requiredItem = schoolAreaRequirements[area.getAttribute('data-area')];
+                                        if (schoolDraggedItem === requiredItem) {
+                                            area.classList.add('drag-over-valid');
+                                            area.classList.remove('drag-over-invalid');
+                                        } else {
+                                            area.classList.add('drag-over-invalid');
+                                            area.classList.remove('drag-over-valid');
+                                        }
+                                    } else {
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                    }
+                                });
+                            });
+
+                            draggableItem.addEventListener('touchend', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                isDragging = false;
+                                draggableItem.classList.remove('dragging');
+
+                                const touch = e.changedTouches[0];
+                                const endX = touch.clientX;
+                                const endY = touch.clientY;
+
+                                // Check if dropped on a valid area
+                                const areas = document.querySelectorAll('.school-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (endX >= rect.left && endX <= rect.right &&
+                                        endY >= rect.top && endY <= rect.bottom) {
+                                        const areaType = area.getAttribute('data-area');
+                                        const requiredItem = schoolAreaRequirements[areaType];
+
+                                        if (schoolDraggedItem === requiredItem) {
+                                            // Correct item dropped on correct area
+                                            schoolAreaItemsApplied[areaType] = true;
+                                            playSound('sfxSuccess');
+                                            area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                            area.classList.add('item-applied');
+                                            // Add checkmark indicator
+                                            if (!area.querySelector('.school-item-indicator')) {
+                                                const indicator = document.createElement('span');
+                                                indicator.className = 'school-item-indicator';
+                                                indicator.textContent = '✓';
+                                                area.appendChild(indicator);
+                                            }
+                                            renderLevel2(); // Refresh to show the change
+                                            enterSubInterior(areaType); // Automatically open the area
+                                        } else {
+                                            // Wrong item
+                                            playSound('sfxError');
+                                            area.classList.remove('drag-over-valid');
+                                            area.classList.add('drag-over-invalid');
+                                        }
+                                    }
+                                });
+
+                                // Clean up
+                                schoolDraggedItem = null;
                                 document.querySelectorAll('.school-clickable-area').forEach(area => {
                                     area.classList.remove('drag-over-valid', 'drag-over-invalid');
                                 });
@@ -5260,12 +6225,104 @@
                                     area.classList.remove('drag-over-valid', 'drag-over-invalid');
                                 });
                             });
+
+                            // Add touch support for mobile
+                            let isDragging = false;
+                            let touchStartX, touchStartY;
+
+                            draggableItem.addEventListener('touchstart', (e) => {
+                                e.preventDefault();
+                                isDragging = true;
+                                townHallDraggedItem = itemType;
+                                draggableItem.classList.add('dragging');
+                                const touch = e.touches[0];
+                                touchStartX = touch.clientX;
+                                touchStartY = touch.clientY;
+                            });
+
+                            draggableItem.addEventListener('touchmove', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                const touch = e.touches[0];
+                                const currentX = touch.clientX;
+                                const currentY = touch.clientY;
+
+                                // Check if touch is over a drop area
+                                const areas = document.querySelectorAll('.townhall-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (currentX >= rect.left && currentX <= rect.right &&
+                                        currentY >= rect.top && currentY <= rect.bottom) {
+                                        const requiredItem = townHallAreaRequirements[area.getAttribute('data-area')];
+                                        if (townHallDraggedItem === requiredItem) {
+                                            area.classList.add('drag-over-valid');
+                                            area.classList.remove('drag-over-invalid');
+                                        } else {
+                                            area.classList.add('drag-over-invalid');
+                                            area.classList.remove('drag-over-valid');
+                                        }
+                                    } else {
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                    }
+                                });
+                            });
+
+                            draggableItem.addEventListener('touchend', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                isDragging = false;
+                                draggableItem.classList.remove('dragging');
+
+                                const touch = e.changedTouches[0];
+                                const endX = touch.clientX;
+                                const endY = touch.clientY;
+
+                                // Check if dropped on a valid area
+                                const areas = document.querySelectorAll('.townhall-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (endX >= rect.left && endX <= rect.right &&
+                                        endY >= rect.top && endY <= rect.bottom) {
+                                        const areaType = area.getAttribute('data-area');
+                                        const requiredItem = townHallAreaRequirements[areaType];
+
+                                        if (townHallDraggedItem === requiredItem) {
+                                            // Correct item dropped on correct area
+                                            townHallAreaItemsApplied[areaType] = true;
+                                            playSound('sfxSuccess');
+                                            area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                            area.classList.add('item-applied');
+                                            // Add checkmark indicator
+                                            if (!area.querySelector('.school-item-indicator')) {
+                                                const indicator = document.createElement('span');
+                                                indicator.className = 'school-item-indicator';
+                                                indicator.textContent = '✓';
+                                                area.appendChild(indicator);
+                                            }
+                                            renderLevel2(); // Refresh to show the change
+                                            enterTownHallSubInterior(areaType); // Automatically open the area
+                                        } else {
+                                            // Wrong item
+                                            playSound('sfxError');
+                                            area.classList.remove('drag-over-valid');
+                                            area.classList.add('drag-over-invalid');
+                                        }
+                                    }
+                                });
+
+                                // Clean up
+                                townHallDraggedItem = null;
+                                document.querySelectorAll('.townhall-clickable-area').forEach(area => {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                });
+                            });
                         });
                     });
                     
                     // Add drag-and-drop handlers for items
                     const townhallDraggableItems = document.querySelectorAll('.townhall-draggable-item');
                     townhallDraggableItems.forEach(item => {
+                        // Desktop drag events
                         item.addEventListener('dragstart', (e) => {
                             townHallDraggedItem = item.getAttribute('data-item');
                             item.classList.add('dragging');
@@ -5275,6 +6332,97 @@
                             item.classList.remove('dragging');
                             townHallDraggedItem = null;
                             // Remove all drag-over states
+                            document.querySelectorAll('.townhall-clickable-area').forEach(area => {
+                                area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                            });
+                        });
+
+                        // Mobile touch events
+                        let isDragging = false;
+                        let touchStartX, touchStartY;
+
+                        item.addEventListener('touchstart', (e) => {
+                            e.preventDefault();
+                            isDragging = true;
+                            townHallDraggedItem = item.getAttribute('data-item');
+                            item.classList.add('dragging');
+                            const touch = e.touches[0];
+                            touchStartX = touch.clientX;
+                            touchStartY = touch.clientY;
+                        });
+
+                        item.addEventListener('touchmove', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            const touch = e.touches[0];
+                            const currentX = touch.clientX;
+                            const currentY = touch.clientY;
+
+                            // Check if touch is over a drop area
+                            const areas = document.querySelectorAll('.townhall-clickable-area');
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (currentX >= rect.left && currentX <= rect.right &&
+                                    currentY >= rect.top && currentY <= rect.bottom) {
+                                    const requiredItem = townHallAreaRequirements[area.getAttribute('data-area')];
+                                    if (townHallDraggedItem === requiredItem) {
+                                        area.classList.add('drag-over-valid');
+                                        area.classList.remove('drag-over-invalid');
+                                    } else {
+                                        area.classList.add('drag-over-invalid');
+                                        area.classList.remove('drag-over-valid');
+                                    }
+                                } else {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                }
+                            });
+                        });
+
+                        item.addEventListener('touchend', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            isDragging = false;
+                            item.classList.remove('dragging');
+
+                            const touch = e.changedTouches[0];
+                            const endX = touch.clientX;
+                            const endY = touch.clientY;
+
+                            // Check if dropped on a valid area
+                            const areas = document.querySelectorAll('.townhall-clickable-area');
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (endX >= rect.left && endX <= rect.right &&
+                                    endY >= rect.top && endY <= rect.bottom) {
+                                    const areaType = area.getAttribute('data-area');
+                                    const requiredItem = townHallAreaRequirements[areaType];
+
+                                    if (townHallDraggedItem === requiredItem) {
+                                        // Correct item dropped on correct area
+                                        townHallAreaItemsApplied[areaType] = true;
+                                        playSound('sfxSuccess');
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                        area.classList.add('item-applied');
+                                        // Add checkmark indicator
+                                        if (!area.querySelector('.school-item-indicator')) {
+                                            const indicator = document.createElement('span');
+                                            indicator.className = 'school-item-indicator';
+                                            indicator.textContent = '✓';
+                                            area.appendChild(indicator);
+                                        }
+                                        renderLevel2(); // Refresh to show the change
+                                        enterTownHallSubInterior(areaType); // Automatically open the area
+                                    } else {
+                                        // Wrong item
+                                        playSound('sfxError');
+                                        area.classList.remove('drag-over-valid');
+                                        area.classList.add('drag-over-invalid');
+                                    }
+                                }
+                            });
+
+                            // Clean up
+                            townHallDraggedItem = null;
                             document.querySelectorAll('.townhall-clickable-area').forEach(area => {
                                 area.classList.remove('drag-over-valid', 'drag-over-invalid');
                             });
@@ -5497,12 +6645,104 @@
                                     area.classList.remove('drag-over-valid', 'drag-over-invalid');
                                 });
                             });
+
+                            // Add touch support for mobile
+                            let isDragging = false;
+                            let touchStartX, touchStartY;
+
+                            draggableItem.addEventListener('touchstart', (e) => {
+                                e.preventDefault();
+                                isDragging = true;
+                                bridgeDraggedItem = itemType;
+                                draggableItem.classList.add('dragging');
+                                const touch = e.touches[0];
+                                touchStartX = touch.clientX;
+                                touchStartY = touch.clientY;
+                            });
+
+                            draggableItem.addEventListener('touchmove', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                const touch = e.touches[0];
+                                const currentX = touch.clientX;
+                                const currentY = touch.clientY;
+
+                                // Check if touch is over a drop area
+                                const areas = document.querySelectorAll('.bridge-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (currentX >= rect.left && currentX <= rect.right &&
+                                        currentY >= rect.top && currentY <= rect.bottom) {
+                                        const requiredItem = bridgeAreaRequirements[area.getAttribute('data-area')];
+                                        if (bridgeDraggedItem === requiredItem) {
+                                            area.classList.add('drag-over-valid');
+                                            area.classList.remove('drag-over-invalid');
+                                        } else {
+                                            area.classList.add('drag-over-invalid');
+                                            area.classList.remove('drag-over-valid');
+                                        }
+                                    } else {
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                    }
+                                });
+                            });
+
+                            draggableItem.addEventListener('touchend', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                isDragging = false;
+                                draggableItem.classList.remove('dragging');
+
+                                const touch = e.changedTouches[0];
+                                const endX = touch.clientX;
+                                const endY = touch.clientY;
+
+                                // Check if dropped on a valid area
+                                const areas = document.querySelectorAll('.bridge-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (endX >= rect.left && endX <= rect.right &&
+                                        endY >= rect.top && endY <= rect.bottom) {
+                                        const areaType = area.getAttribute('data-area');
+                                        const requiredItem = bridgeAreaRequirements[areaType];
+
+                                        if (bridgeDraggedItem === requiredItem) {
+                                            // Correct item dropped on correct area
+                                            bridgeAreaItemsApplied[areaType] = true;
+                                            playSound('sfxSuccess');
+                                            area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                            area.classList.add('item-applied');
+                                            // Add checkmark indicator
+                                            if (!area.querySelector('.school-item-indicator')) {
+                                                const indicator = document.createElement('span');
+                                                indicator.className = 'school-item-indicator';
+                                                indicator.textContent = '✓';
+                                                area.appendChild(indicator);
+                                            }
+                                            renderLevel2(); // Refresh to show the change
+                                            enterBridgeSubInterior(areaType); // Automatically open the area
+                                        } else {
+                                            // Wrong item
+                                            playSound('sfxError');
+                                            area.classList.remove('drag-over-valid');
+                                            area.classList.add('drag-over-invalid');
+                                        }
+                                    }
+                                });
+
+                                // Clean up
+                                bridgeDraggedItem = null;
+                                document.querySelectorAll('.bridge-clickable-area').forEach(area => {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                });
+                            });
                         });
                     });
                     
                     // Add drag-and-drop handlers for items
                     const bridgeDraggableItems = document.querySelectorAll('.bridge-draggable-item');
                     bridgeDraggableItems.forEach(item => {
+                        // Desktop drag events
                         item.addEventListener('dragstart', (e) => {
                             bridgeDraggedItem = item.getAttribute('data-item');
                             item.classList.add('dragging');
@@ -5512,6 +6752,97 @@
                             item.classList.remove('dragging');
                             bridgeDraggedItem = null;
                             // Remove all drag-over states
+                            document.querySelectorAll('.bridge-clickable-area').forEach(area => {
+                                area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                            });
+                        });
+
+                        // Mobile touch events
+                        let isDragging = false;
+                        let touchStartX, touchStartY;
+
+                        item.addEventListener('touchstart', (e) => {
+                            e.preventDefault();
+                            isDragging = true;
+                            bridgeDraggedItem = item.getAttribute('data-item');
+                            item.classList.add('dragging');
+                            const touch = e.touches[0];
+                            touchStartX = touch.clientX;
+                            touchStartY = touch.clientY;
+                        });
+
+                        item.addEventListener('touchmove', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            const touch = e.touches[0];
+                            const currentX = touch.clientX;
+                            const currentY = touch.clientY;
+
+                            // Check if touch is over a drop area
+                            const areas = document.querySelectorAll('.bridge-clickable-area');
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (currentX >= rect.left && currentX <= rect.right &&
+                                    currentY >= rect.top && currentY <= rect.bottom) {
+                                    const requiredItem = bridgeAreaRequirements[area.getAttribute('data-area')];
+                                    if (bridgeDraggedItem === requiredItem) {
+                                        area.classList.add('drag-over-valid');
+                                        area.classList.remove('drag-over-invalid');
+                                    } else {
+                                        area.classList.add('drag-over-invalid');
+                                        area.classList.remove('drag-over-valid');
+                                    }
+                                } else {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                }
+                            });
+                        });
+
+                        item.addEventListener('touchend', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            isDragging = false;
+                            item.classList.remove('dragging');
+
+                            const touch = e.changedTouches[0];
+                            const endX = touch.clientX;
+                            const endY = touch.clientY;
+
+                            // Check if dropped on a valid area
+                            const areas = document.querySelectorAll('.bridge-clickable-area');
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (endX >= rect.left && endX <= rect.right &&
+                                    endY >= rect.top && endY <= rect.bottom) {
+                                    const areaType = area.getAttribute('data-area');
+                                    const requiredItem = bridgeAreaRequirements[areaType];
+
+                                    if (bridgeDraggedItem === requiredItem) {
+                                        // Correct item dropped on correct area
+                                        bridgeAreaItemsApplied[areaType] = true;
+                                        playSound('sfxSuccess');
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                        area.classList.add('item-applied');
+                                        // Add checkmark indicator
+                                        if (!area.querySelector('.school-item-indicator')) {
+                                            const indicator = document.createElement('span');
+                                            indicator.className = 'school-item-indicator';
+                                            indicator.textContent = '✓';
+                                            area.appendChild(indicator);
+                                        }
+                                        renderLevel2(); // Refresh to show the change
+                                        enterBridgeSubInterior(areaType); // Automatically open the area
+                                    } else {
+                                        // Wrong item
+                                        playSound('sfxError');
+                                        area.classList.remove('drag-over-valid');
+                                        area.classList.add('drag-over-invalid');
+                                    }
+                                }
+                            });
+
+                            // Clean up
+                            bridgeDraggedItem = null;
                             document.querySelectorAll('.bridge-clickable-area').forEach(area => {
                                 area.classList.remove('drag-over-valid', 'drag-over-invalid');
                             });
@@ -5737,11 +7068,103 @@
                                     area.classList.remove('drag-over-valid', 'drag-over-invalid');
                                 });
                             });
+
+                            // Add touch support for mobile
+                            let isDragging = false;
+                            let touchStartX, touchStartY;
+
+                            draggableItem.addEventListener('touchstart', (e) => {
+                                e.preventDefault();
+                                isDragging = true;
+                                houseDraggedItem = itemType;
+                                draggableItem.classList.add('dragging');
+                                const touch = e.touches[0];
+                                touchStartX = touch.clientX;
+                                touchStartY = touch.clientY;
+                            });
+
+                            draggableItem.addEventListener('touchmove', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                const touch = e.touches[0];
+                                const currentX = touch.clientX;
+                                const currentY = touch.clientY;
+
+                                // Check if touch is over a drop area
+                                const areas = document.querySelectorAll('.house-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (currentX >= rect.left && currentX <= rect.right &&
+                                        currentY >= rect.top && currentY <= rect.bottom) {
+                                        const requiredItem = houseAreaRequirements[area.getAttribute('data-area')];
+                                        if (houseDraggedItem === requiredItem) {
+                                            area.classList.add('drag-over-valid');
+                                            area.classList.remove('drag-over-invalid');
+                                        } else {
+                                            area.classList.add('drag-over-invalid');
+                                            area.classList.remove('drag-over-valid');
+                                        }
+                                    } else {
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                    }
+                                });
+                            });
+
+                            draggableItem.addEventListener('touchend', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                isDragging = false;
+                                draggableItem.classList.remove('dragging');
+
+                                const touch = e.changedTouches[0];
+                                const endX = touch.clientX;
+                                const endY = touch.clientY;
+
+                                // Check if dropped on a valid area
+                                const areas = document.querySelectorAll('.house-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (endX >= rect.left && endX <= rect.right &&
+                                        endY >= rect.top && endY <= rect.bottom) {
+                                        const areaType = area.getAttribute('data-area');
+                                        const requiredItem = houseAreaRequirements[areaType];
+
+                                        if (houseDraggedItem === requiredItem) {
+                                            // Correct item dropped on correct area
+                                            houseAreaItemsApplied[areaType] = true;
+                                            playSound('sfxSuccess');
+                                            area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                            area.classList.add('item-applied');
+                                            // Add checkmark indicator
+                                            if (!area.querySelector('.school-item-indicator')) {
+                                                const indicator = document.createElement('span');
+                                                indicator.className = 'school-item-indicator';
+                                                indicator.textContent = '✓';
+                                                area.appendChild(indicator);
+                                            }
+                                            renderLevel2(); // Refresh to show the change
+                                            enterHouseSubInterior(areaType); // Automatically open the area
+                                        } else {
+                                            // Wrong item
+                                            playSound('sfxError');
+                                            area.classList.remove('drag-over-valid');
+                                            area.classList.add('drag-over-invalid');
+                                        }
+                                    }
+                                });
+
+                                // Clean up
+                                houseDraggedItem = null;
+                                document.querySelectorAll('.house-clickable-area').forEach(area => {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                });
+                            });
                         });
                     });
 
                     const houseDraggableItems = document.querySelectorAll('.house-draggable-item');
                     houseDraggableItems.forEach(item => {
+                        // Desktop drag events
                         item.addEventListener('dragstart', () => {
                             houseDraggedItem = item.getAttribute('data-item');
                             item.classList.add('dragging');
@@ -5749,6 +7172,97 @@
 
                         item.addEventListener('dragend', () => {
                             item.classList.remove('dragging');
+                            houseDraggedItem = null;
+                            document.querySelectorAll('.house-clickable-area').forEach(area => {
+                                area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                            });
+                        });
+
+                        // Mobile touch events
+                        let isDragging = false;
+                        let touchStartX, touchStartY;
+
+                        item.addEventListener('touchstart', (e) => {
+                            e.preventDefault();
+                            isDragging = true;
+                            houseDraggedItem = item.getAttribute('data-item');
+                            item.classList.add('dragging');
+                            const touch = e.touches[0];
+                            touchStartX = touch.clientX;
+                            touchStartY = touch.clientY;
+                        });
+
+                        item.addEventListener('touchmove', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            const touch = e.touches[0];
+                            const currentX = touch.clientX;
+                            const currentY = touch.clientY;
+
+                            // Check if touch is over a drop area
+                            const areas = document.querySelectorAll('.house-clickable-area');
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (currentX >= rect.left && currentX <= rect.right &&
+                                    currentY >= rect.top && currentY <= rect.bottom) {
+                                    const requiredItem = houseAreaRequirements[area.getAttribute('data-area')];
+                                    if (houseDraggedItem === requiredItem) {
+                                        area.classList.add('drag-over-valid');
+                                        area.classList.remove('drag-over-invalid');
+                                    } else {
+                                        area.classList.add('drag-over-invalid');
+                                        area.classList.remove('drag-over-valid');
+                                    }
+                                } else {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                }
+                            });
+                        });
+
+                        item.addEventListener('touchend', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            isDragging = false;
+                            item.classList.remove('dragging');
+
+                            const touch = e.changedTouches[0];
+                            const endX = touch.clientX;
+                            const endY = touch.clientY;
+
+                            // Check if dropped on a valid area
+                            const areas = document.querySelectorAll('.house-clickable-area');
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (endX >= rect.left && endX <= rect.right &&
+                                    endY >= rect.top && endY <= rect.bottom) {
+                                    const areaType = area.getAttribute('data-area');
+                                    const requiredItem = houseAreaRequirements[areaType];
+
+                                    if (houseDraggedItem === requiredItem) {
+                                        // Correct item dropped on correct area
+                                        houseAreaItemsApplied[areaType] = true;
+                                        playSound('sfxSuccess');
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                        area.classList.add('item-applied');
+                                        // Add checkmark indicator
+                                        if (!area.querySelector('.school-item-indicator')) {
+                                            const indicator = document.createElement('span');
+                                            indicator.className = 'school-item-indicator';
+                                            indicator.textContent = '✓';
+                                            area.appendChild(indicator);
+                                        }
+                                        renderLevel2(); // Refresh to show the change
+                                        enterHouseSubInterior(areaType); // Automatically open the area
+                                    } else {
+                                        // Wrong item
+                                        playSound('sfxError');
+                                        area.classList.remove('drag-over-valid');
+                                        area.classList.add('drag-over-invalid');
+                                    }
+                                }
+                            });
+
+                            // Clean up
                             houseDraggedItem = null;
                             document.querySelectorAll('.house-clickable-area').forEach(area => {
                                 area.classList.remove('drag-over-valid', 'drag-over-invalid');
@@ -5968,11 +7482,103 @@
                                     area.classList.remove('drag-over-valid', 'drag-over-invalid');
                                 });
                             });
+
+                            // Add touch support for mobile
+                            let isDragging = false;
+                            let touchStartX, touchStartY;
+
+                            draggableItem.addEventListener('touchstart', (e) => {
+                                e.preventDefault();
+                                isDragging = true;
+                                barnDraggedItem = itemType;
+                                draggableItem.classList.add('dragging');
+                                const touch = e.touches[0];
+                                touchStartX = touch.clientX;
+                                touchStartY = touch.clientY;
+                            });
+
+                            draggableItem.addEventListener('touchmove', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                const touch = e.touches[0];
+                                const currentX = touch.clientX;
+                                const currentY = touch.clientY;
+
+                                // Check if touch is over a drop area
+                                const areas = document.querySelectorAll('.barn-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (currentX >= rect.left && currentX <= rect.right &&
+                                        currentY >= rect.top && currentY <= rect.bottom) {
+                                        const requiredItem = barnAreaRequirements[area.getAttribute('data-area')];
+                                        if (barnDraggedItem === requiredItem) {
+                                            area.classList.add('drag-over-valid');
+                                            area.classList.remove('drag-over-invalid');
+                                        } else {
+                                            area.classList.add('drag-over-invalid');
+                                            area.classList.remove('drag-over-valid');
+                                        }
+                                    } else {
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                    }
+                                });
+                            });
+
+                            draggableItem.addEventListener('touchend', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                isDragging = false;
+                                draggableItem.classList.remove('dragging');
+
+                                const touch = e.changedTouches[0];
+                                const endX = touch.clientX;
+                                const endY = touch.clientY;
+
+                                // Check if dropped on a valid area
+                                const areas = document.querySelectorAll('.barn-clickable-area');
+                                areas.forEach(area => {
+                                    const rect = area.getBoundingClientRect();
+                                    if (endX >= rect.left && endX <= rect.right &&
+                                        endY >= rect.top && endY <= rect.bottom) {
+                                        const areaType = area.getAttribute('data-area');
+                                        const requiredItem = barnAreaRequirements[areaType];
+
+                                        if (barnDraggedItem === requiredItem) {
+                                            // Correct item dropped on correct area
+                                            barnAreaItemsApplied[areaType] = true;
+                                            playSound('sfxSuccess');
+                                            area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                            area.classList.add('item-applied');
+                                            // Add checkmark indicator
+                                            if (!area.querySelector('.school-item-indicator')) {
+                                                const indicator = document.createElement('span');
+                                                indicator.className = 'school-item-indicator';
+                                                indicator.textContent = '✓';
+                                                area.appendChild(indicator);
+                                            }
+                                            renderLevel2(); // Refresh to show the change
+                                            enterBarnSubInterior(areaType); // Automatically open the area
+                                        } else {
+                                            // Wrong item
+                                            playSound('sfxError');
+                                            area.classList.remove('drag-over-valid');
+                                            area.classList.add('drag-over-invalid');
+                                        }
+                                    }
+                                });
+
+                                // Clean up
+                                barnDraggedItem = null;
+                                document.querySelectorAll('.barn-clickable-area').forEach(area => {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                });
+                            });
                         });
                     });
 
                     const barnDraggableItems = document.querySelectorAll('.barn-draggable-item');
                     barnDraggableItems.forEach(item => {
+                        // Desktop drag events
                         item.addEventListener('dragstart', () => {
                             barnDraggedItem = item.getAttribute('data-item');
                             item.classList.add('dragging');
@@ -5980,6 +7586,97 @@
 
                         item.addEventListener('dragend', () => {
                             item.classList.remove('dragging');
+                            barnDraggedItem = null;
+                            document.querySelectorAll('.barn-clickable-area').forEach(area => {
+                                area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                            });
+                        });
+
+                        // Mobile touch events
+                        let isDragging = false;
+                        let touchStartX, touchStartY;
+
+                        item.addEventListener('touchstart', (e) => {
+                            e.preventDefault();
+                            isDragging = true;
+                            barnDraggedItem = item.getAttribute('data-item');
+                            item.classList.add('dragging');
+                            const touch = e.touches[0];
+                            touchStartX = touch.clientX;
+                            touchStartY = touch.clientY;
+                        });
+
+                        item.addEventListener('touchmove', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            const touch = e.touches[0];
+                            const currentX = touch.clientX;
+                            const currentY = touch.clientY;
+
+                            // Check if touch is over a drop area
+                            const areas = document.querySelectorAll('.barn-clickable-area');
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (currentX >= rect.left && currentX <= rect.right &&
+                                    currentY >= rect.top && currentY <= rect.bottom) {
+                                    const requiredItem = barnAreaRequirements[area.getAttribute('data-area')];
+                                    if (barnDraggedItem === requiredItem) {
+                                        area.classList.add('drag-over-valid');
+                                        area.classList.remove('drag-over-invalid');
+                                    } else {
+                                        area.classList.add('drag-over-invalid');
+                                        area.classList.remove('drag-over-valid');
+                                    }
+                                } else {
+                                    area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                }
+                            });
+                        });
+
+                        item.addEventListener('touchend', (e) => {
+                            if (!isDragging) return;
+                            e.preventDefault();
+                            isDragging = false;
+                            item.classList.remove('dragging');
+
+                            const touch = e.changedTouches[0];
+                            const endX = touch.clientX;
+                            const endY = touch.clientY;
+
+                            // Check if dropped on a valid area
+                            const areas = document.querySelectorAll('.barn-clickable-area');
+                            areas.forEach(area => {
+                                const rect = area.getBoundingClientRect();
+                                if (endX >= rect.left && endX <= rect.right &&
+                                    endY >= rect.top && endY <= rect.bottom) {
+                                    const areaType = area.getAttribute('data-area');
+                                    const requiredItem = barnAreaRequirements[areaType];
+
+                                    if (barnDraggedItem === requiredItem) {
+                                        // Correct item dropped on correct area
+                                        barnAreaItemsApplied[areaType] = true;
+                                        playSound('sfxSuccess');
+                                        area.classList.remove('drag-over-valid', 'drag-over-invalid');
+                                        area.classList.add('item-applied');
+                                        // Add checkmark indicator
+                                        if (!area.querySelector('.school-item-indicator')) {
+                                            const indicator = document.createElement('span');
+                                            indicator.className = 'school-item-indicator';
+                                            indicator.textContent = '✓';
+                                            area.appendChild(indicator);
+                                        }
+                                        renderLevel2(); // Refresh to show the change
+                                        enterBarnSubInterior(areaType); // Automatically open the area
+                                    } else {
+                                        // Wrong item
+                                        playSound('sfxError');
+                                        area.classList.remove('drag-over-valid');
+                                        area.classList.add('drag-over-invalid');
+                                    }
+                                }
+                            });
+
+                            // Clean up
                             barnDraggedItem = null;
                             document.querySelectorAll('.barn-clickable-area').forEach(area => {
                                 area.classList.remove('drag-over-valid', 'drag-over-invalid');
@@ -6396,12 +8093,12 @@
                 instructionMsg.style.top = '30%';
                 instructionMsg.style.fontSize = '1.6rem';
                 instructionMsg.style.padding = '10px 20px';
-                instructionMsg.textContent = selectedCharacter === 'che' ? '⚡ CHE\'S FAST REEL - ONLY 7 CLICKS! ⚡' : '⚡ SPAM LEFT CLICK TO REEL IN! ⚡';
+                const action = isTouchDevice ? 'TAP' : 'CLICK';
+                instructionMsg.textContent = selectedCharacter === 'che' ? `⚡ CHE'S FAST REEL - ONLY 7 ${action}S! ⚡` : `⚡ SPAM ${action} TO REEL IN! ⚡`;
                 scene.appendChild(instructionMsg);
                 setTimeout(() => { instructionMsg.remove(); }, 2000);
             }
             fishingMeterClickHandler = function(e) {
-                if (e.button !== 0) return;
                 e.preventDefault();
                 if (!fishingMeterActive) return;
                 fishingMeterValue = Math.min(fishingMeterValue + (100 / fishingMeterRequiredClicks), fishingMeterMax);
@@ -6435,6 +8132,7 @@
                 }
             };
             document.addEventListener('mousedown', fishingMeterClickHandler);
+            document.addEventListener('touchstart', fishingMeterClickHandler);
             fishingMeterDecreaseInterval = setInterval(() => {
                 if (!fishingMeterActive) return;
                 fishingMeterValue = Math.max(fishingMeterValue - 1, 0);
@@ -6485,7 +8183,11 @@
 
         function cleanupFishingMeter() {
             if (fishingMeterDecreaseInterval) { clearInterval(fishingMeterDecreaseInterval); fishingMeterDecreaseInterval = null; }
-            if (fishingMeterClickHandler) { document.removeEventListener('mousedown', fishingMeterClickHandler); fishingMeterClickHandler = null; }
+            if (fishingMeterClickHandler) { 
+                document.removeEventListener('mousedown', fishingMeterClickHandler); 
+                document.removeEventListener('touchstart', fishingMeterClickHandler); 
+                fishingMeterClickHandler = null; 
+            }
             const meter = document.querySelector('.fishing-meter-container');
             if (meter) meter.remove();
         }
@@ -6583,7 +8285,8 @@
             if (scene) {
                 const readyMsg = document.createElement('div');
                 readyMsg.className = 'ready-message';
-                readyMsg.textContent = selectedCharacter === 'che' ? '⚡ CHE\'S FAST BITE - CLICK NOW! ⚡' : '⚡ CLICK TO REEL! ⚡';
+                const action = isTouchDevice ? 'TAP' : 'CLICK';
+                readyMsg.textContent = selectedCharacter === 'che' ? `⚡ CHE'S FAST BITE - ${action} NOW! ⚡` : `⚡ ${action} TO REEL! ⚡`;
                 scene.appendChild(readyMsg);
                 positionHookedFish();
                 fishingReadyTimeout = setTimeout(() => {
@@ -6783,7 +8486,7 @@
                 let choicesHtml = '<div class="hard-choice-grid">';
                 for (let i = 0; i < 4; i++) choicesHtml += `<div class="hard-choice-btn ${colorClasses[i]}" data-answer="${options[i]}" style="background-color: ${colorMap[colorClasses[i]]};">${options[i]}<span class="choice-letter">${letters[i]}</span></div>`;
                 choicesHtml += '</div>';
-                cont.innerHTML = `<div class="bomb-scene"><div class="fish-lake" style="background: rgba(0,0,0,0.7); border-radius:80px; padding:20px;"><div style="color:Red; font-size:3rem; margin-bottom:10px; margin-top:10px; margin-left:9vw;">💣 BOMB TRIGGERED! 💣</div><br><div class="question-overlay"><div class="question-box">${hardProblem.text} = ?${nelHint}</div>${hintDisplayHtml}<div class="attempt-badge">attempts left: ${hardAttempts} ❤️</div><div style="margin:15px 0;">🎨 Choose the correct colorful button (2x2 grid):</div>${choicesHtml}<div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:15px;">${hintButtonHtml}</div></div><br></div></div>`;
+                cont.innerHTML = `<div class="bomb-scene"><div class="fish-lake" style="background: rgba(0,0,0,0.7); border-radius:80px; padding:20px;"><div class="question-overlay"><div class="question-box">${hardProblem.text} = ?${nelHint}</div>${hintDisplayHtml}<div class="attempt-badge">attempts left: ${hardAttempts} ❤️</div><div style="margin:15px 0;">🎨 Choose the correct colorful button (2x2 grid):</div>${choicesHtml}<div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:15px;">${hintButtonHtml}</div></div><br></div></div>`;
                 document.querySelectorAll('.hard-choice-btn').forEach(btn => { btn.addEventListener('click', (e) => { let answer = e.currentTarget.dataset.answer; handleHardMultipleChoiceAnswer(answer); }); });
                 document.getElementById('hardHintBtn')?.addEventListener('click', showHardHint);
             }
@@ -6881,6 +8584,13 @@
         initAudio();
         const startBtn = document.getElementById('startGameBtn');
         if (startBtn) startBtn.addEventListener('click', startGame);
+
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(registration => console.log('SW registered'))
+                .catch(error => console.log('SW registration failed'));
+        }
     })();
 </script>
 </body>

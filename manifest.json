@@ -1,0 +1,22 @@
+{
+  "name": "MultiPlay - Math Fishing Game",
+  "short_name": "MultiPlay",
+  "description": "A fun multiplication game with fishing mechanics",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0b0f2a",
+  "theme_color": "#ffd966",
+  "orientation": "landscape-primary",
+  "icons": [
+    {
+      "src": "images/title.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/title.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
