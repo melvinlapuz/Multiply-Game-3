@@ -4003,7 +4003,7 @@
         let maxLives = 3;
         let currentLevel = 0;
         let correctCounter = 0;
-        let totalPoints = 0;
+        let totalPoints = 20;
         let ownedCharacters = ['tan'];
         let selectedCharacter = 'tan';
         
@@ -5079,7 +5079,7 @@
                 consecutiveCorrectStreak++;
                 if (consecutiveCorrectStreak % 3 === 0) { reward += 5; setPassiveMsg(2, 'joyce streak +5💎'); }
                 dias += reward;
-                
+                totalPoints += 1;
                 correctCounter++;
                 playSound('sfxPoints');
                 playSound('sfxOpenTreasure');
@@ -5186,7 +5186,7 @@
                 consecutiveCorrectStreak++;
                 if (consecutiveCorrectStreak % 3 === 0) { reward += 5; setPassiveMsg(3, 'joyce streak +5💎'); }
                 dias += reward;
-                
+                totalPoints += 1;
                 correctCounter++;
                 playSound('sfxPoints');
                 showCharacterOverlay(3, 'correct');
@@ -8410,6 +8410,7 @@
                 consecutiveCorrectStreak++;
                 if (consecutiveCorrectStreak % 3 === 0) { reward += 5; setPassiveMsg(1, 'joyce streak +5💎'); }
                 dias += reward;
+                totalPoints += 1;
                 correctCounter++;
                 playSound('sfxPoints');
                 showCharacterOverlay(1, 'correct');
