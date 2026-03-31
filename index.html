@@ -692,6 +692,21 @@
             animation: hookedWiggle 0.3s infinite alternate;
         }
 
+        .swimming-fish.hooked::after {
+            content: '';
+            position: absolute;
+            bottom: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 90px;
+            background-image: url('images/basket.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: -1;
+        }
+
         @keyframes hookedWiggle {
             0% { transform: translate(-50%, -50%) scale(0.8) rotate(-5deg); }
             100% { transform: translate(-50%, -50%) scale(0.8) rotate(5deg); }
@@ -2551,6 +2566,21 @@
             flex-wrap: wrap;
         }
 
+        .item-info-panel {
+            margin: 12px auto 0;
+            padding: 10px 14px;
+            max-width: 780px;
+            min-height: 44px;
+            color: #f3f1da;
+            background: rgba(0, 0, 0, 0.54);
+            border: 2px solid #f4d35e;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
+        }
+
         .school-draggable-item {
             cursor: grab;
             padding: 10px 15px;
@@ -4003,10 +4033,11 @@
     <div id="pageLevel2" class="page hidden-page">
         <div class="back-bar">
             <button class="back-btn" id="l2Back">◀ BACK</button>
-            <span class="page-title" id="l2Progress">treasure · 0/5</span>
+            <span class="page-title" id="l2Progress">treasure chest · 0/5</span>
             <button class="back-btn" id="exitInteriorBtn" style="display: none;">🚪 EXIT</button>
         </div>
         <div id="l2Content"></div>
+        <div id="itemInfoPanel" class="item-info-panel">Click an inventory item to see what it does</div>
         <div id="passiveMessage2" class="passive-toast"></div>
     </div>
 
@@ -4024,12 +4055,12 @@
 <script>
     (function() {
         // ----- GLOBAL STATE -----
-        let dias = 5;
+        let dias = 55;
         let lives = 3;
         let maxLives = 3;
         let currentLevel = 0;
         let correctCounter = 0;
-        let totalPoints = 0;
+        let totalPoints = 20;
         let ownedCharacters = ['tan'];
         let selectedCharacter = 'tan';
         
@@ -4057,12 +4088,13 @@
             { name:'joy',  ability:'🔍 big treasure: chest is 2x bigger', price:40, image:'images/joy.png' },
             { name:'tel',  ability:'🔑 key master', price:37, image:'images/tel.png' },
             { name:'tin',  ability:'💰 50% off hearts, 10% off characters', price:33, image:'images/tin.png' },
-            { name:'nel',  ability:'🧠 50% chance: shows last digit', price:50, image:'images/nel.png' },
+            { name:'nel',  ability:'🔁 30% chance: +1 attempt when attempts run out', price:50, image:'images/nel.png' },
             { name:'che',  ability:'⚡ fast bite - fishing meter fills 3x faster', price:44, image:'images/che.png' },
             { name:'rj',   ability:'🎯 treasure sense: reveal key', price:41, image:'images/rj.png' },
             { name:'dave', ability:'❤️‍🔥 extra health (max 4 hearts)', price:48, image:'images/dave.png' },
             { name:'joyce',ability:'🔥 treasure streak: +5 every 3 correct in a row', price:39, image:'images/joyce.png' },
-            { name:'nics', ability:'🚀 comeback Reward: last-attempt', price:34, image:'images/nics.png' }
+            { name:'nics', ability:'🚀 comeback Reward: last-attempt', price:34, image:'images/nics.png' },
+            { name:'ron',  ability:'💎 50% chance: double diamonds from pots', price:42, image:'images/ron.png' }
         ];
 
         // Building data – SHOP (index 0) is now disabled, BARN added at end.
@@ -4072,27 +4104,62 @@
                 image: 'images/shop.jpg',
                 disabled: true   // <-- shop is permanently closed
             },
-            { 
-                name: '🏫 School', 
+            {
+                name: '🏫 School',
                 image: 'images/school.png'
             },
-            { 
-                name: '🌉 Bridge', 
+            {
+                name: '🌉 Bridge',
                 image: 'images/bridge1.png'
             },
-            { 
-                name: '🏛️ Town Hall', 
+            {
+                name: '🏛️ Town Hall',
                 image: 'images/townhall.png'
             },
-            { 
-                name: '🏡 House', 
+            {
+                name: '🏡 House',
                 image: 'images/house.png'
             },
-            { 
-                name: '🚜 Barn', 
+            {
+                name: '🚜 Barn',
                 image: 'images/barn.jpg'
             }
         ];
+
+        // Item info helper for inventory clicks
+        function getItemInfoText(itemType) {
+            const itemDescriptions = {
+                chair: 'Chair: Use to sit at the table, required for the school table area.',
+                stool: 'Stool: Step up to reach the bookshelf and find hidden clues.',
+                eye: 'Magnifying Glass: Inspect the drawer and reveal secrets.',
+                leftKey: 'Left Key: Unlocks the left door of town hall.',
+                middleKey: 'Middle Key: Unlocks the middle door of town hall.',
+                rightKey: 'Right Key: Unlocks the right door of town hall.',
+                ladder: 'Ladder: Use to reach high places on the bridge.',
+                boots: 'Boots: Keep your feet safe while exploring the muddy bridge.',
+                star: 'Star: A decorative collectible item for the house.',
+                book: 'Book: Use to solve a puzzle inside the house.',
+                pillow: 'Pillow: Part of the house puzzle, press it to reveal a clue.',
+                hay1: 'Hay Bundle: Feed the barn animals and solve the barn challenge.',
+                sack: 'Sack: Carry a treasure or item within the barn area.'
+            };
+            return itemDescriptions[itemType] || 'No info is available for this item yet.';
+        }
+
+        function showInventoryItemInfo(itemType) {
+            const infoPanel = document.getElementById('itemInfoPanel');
+            if (!infoPanel) return;
+            infoPanel.textContent = `🔍 ${itemType}: ${getItemInfoText(itemType)}`;
+        }
+
+        // Add click delegation so inventory or pickup items display info when clicked.
+        document.addEventListener('click', (e) => {
+            const inventoryItem = e.target.closest('.school-draggable-item, .townhall-draggable-item, .bridge-draggable-item, .house-draggable-item, .barn-draggable-item, .school-item-image, .townhall-item-image, .bridge-item-image, .house-item-image, .barn-item-image');
+            if (!inventoryItem) return;
+            const itemType = inventoryItem.getAttribute('data-item');
+            if (!itemType) return;
+            showInventoryItemInfo(itemType);
+        });
 
         // Building positions for hotspots on town map (added Barn at index 5)
         const buildingPositions = [
@@ -4198,6 +4265,13 @@
                 correct: ["Nice!"],
                 wrong: ["Need help?"],
                 hint: ["Lets triple it!"]
+            },
+            ron: {
+                bite: ["Bite! Double the fun!", "Fish on!", "Got one!"],
+                bomb: ["Bomb! Double or nothing!"],
+                correct: ["Double win!"],
+                wrong: ["No double this time..."],
+                hint: ["Double the help!"]
             }
         };
 
@@ -4528,6 +4602,15 @@
             if (el) el.innerText = '✨ ' + txt;
         }
 
+        function tryNelExtraAttempt(level) {
+            if (selectedCharacter !== 'nel') return false;
+            if (Math.random() < 0.3) {
+                setPassiveMsg(level, 'nel passive: extra attempt granted!');
+                return true;
+            }
+            return false;
+        }
+
         // Function to show centered character overlay
         function showCharacterOverlay(level, speechType = 'normal') {
             const existingOverlay = document.getElementById('characterOverlay');
@@ -4732,6 +4815,176 @@
             alert('❤️ +1 Heart restored!');
         }
 
+        // Save/Load game state functions
+        function saveGameState(level) {
+            const gameState = {
+                level: level,
+                correctCounter: correctCounter,
+                lives: lives,
+                dias: dias,
+                totalPoints: totalPoints,
+                selectedCharacter: selectedCharacter,
+                soundEnabled: soundEnabled
+            };
+
+            if (level === 1) {
+                // Save fishing game state
+                gameState.fishingProblem = fishingProblem;
+                gameState.fishingAttempts = fishingAttempts;
+                gameState.fishCaught = fishCaught;
+                gameState.fishingExtraLife = fishingExtraLife;
+                gameState.fishingHintActive = fishingHintActive;
+                gameState.fishingHintContent = fishingHintContent;
+                gameState.fishingHintUsed = fishingHintUsed;
+                gameState.biteTriggered = biteTriggered;
+                gameState.fishingActive = fishingActive;
+                gameState.fishingReady = fishingReady;
+                gameState.hookedFishIndex = hookedFishIndex;
+                gameState.permanentlyCaughtFish = permanentlyCaughtFish;
+                gameState.escapedFish = escapedFish;
+            } else if (level === 2) {
+                // Save search and destroy game state
+                gameState.treasureProblem = treasureProblem;
+                gameState.treasureAttempts = treasureAttempts;
+                gameState.discoveredCells = discoveredCells;
+                gameState.treasureExtraLife = treasureExtraLife;
+                gameState.treasureHintActive = treasureHintActive;
+                gameState.treasureHintContent = treasureHintContent;
+                gameState.treasureHintUsed = treasureHintUsed;
+                gameState.currentBuilding = currentBuilding;
+                gameState.currentSubInterior = currentSubInterior;
+                gameState.subTreasureFound = subTreasureFound;
+                gameState.schoolSubInteriorsCompleted = schoolSubInteriorsCompleted;
+                gameState.schoolSubInteriorsFailed = schoolSubInteriorsFailed;
+                gameState.houseSubInteriorsCompleted = houseSubInteriorsCompleted;
+                gameState.houseSubInteriorsFailed = houseSubInteriorsFailed;
+                gameState.bridgeSubInteriorsCompleted = bridgeSubInteriorsCompleted;
+                gameState.bridgeSubInteriorsFailed = bridgeSubInteriorsFailed;
+                gameState.barnSubInteriorsCompleted = barnSubInteriorsCompleted;
+                gameState.barnSubInteriorsFailed = barnSubInteriorsFailed;
+                gameState.townHallSubInteriorsCompleted = townHallSubInteriorsCompleted;
+                gameState.townHallSubInteriorsFailed = townHallSubInteriorsFailed;
+            } else if (level === 3) {
+                // Save havey o waley game state
+                gameState.jars = jars;
+                gameState.openedJars = openedJars;
+                gameState.currentRunDias = currentRunDias;
+                gameState.bombTriggered = bombTriggered;
+                gameState.hardProblem = hardProblem;
+                gameState.hardAttempts = hardAttempts;
+                gameState.hardExtraLife = hardExtraLife;
+                gameState.hardHintActive = hardHintActive;
+                gameState.hardHintContent = hardHintContent;
+                gameState.hardHintUsed = hardHintUsed;
+            }
+
+            localStorage.setItem('multiplyGameState', JSON.stringify(gameState));
+        }
+
+        function loadGameState() {
+            const savedState = localStorage.getItem('multiplyGameState');
+            if (!savedState) return null;
+
+            try {
+                return JSON.parse(savedState);
+            } catch (e) {
+                console.error('Error loading game state:', e);
+                return null;
+            }
+        }
+
+        function applyGameState(gameState) {
+            if (!gameState) return;
+
+            // Load common state
+            correctCounter = gameState.correctCounter || 0;
+            lives = gameState.lives || 3;
+            dias = gameState.dias || 5;
+            totalPoints = gameState.totalPoints || 0;
+            selectedCharacter = gameState.selectedCharacter || 'tan';
+            soundEnabled = gameState.soundEnabled !== false;
+
+            if (gameState.level === 1) {
+                // Load fishing game state
+                fishingProblem = gameState.fishingProblem;
+                fishingAttempts = gameState.fishingAttempts || 3;
+                fishCaught = gameState.fishCaught || 0;
+                fishingExtraLife = gameState.fishingExtraLife || false;
+                fishingHintActive = gameState.fishingHintActive || false;
+                fishingHintContent = gameState.fishingHintContent || '';
+                fishingHintUsed = gameState.fishingHintUsed || false;
+                biteTriggered = gameState.biteTriggered || false;
+                fishingActive = gameState.fishingActive || false;
+                fishingReady = gameState.fishingReady || false;
+                hookedFishIndex = gameState.hookedFishIndex || -1;
+                permanentlyCaughtFish = gameState.permanentlyCaughtFish || [];
+                escapedFish = gameState.escapedFish || [];
+            } else if (gameState.level === 2) {
+                // Load search and destroy game state
+                treasureProblem = gameState.treasureProblem;
+                treasureAttempts = gameState.treasureAttempts || 3;
+                discoveredCells = gameState.discoveredCells || [];
+                treasureExtraLife = gameState.treasureExtraLife || false;
+                treasureHintActive = gameState.treasureHintActive || false;
+                treasureHintContent = gameState.treasureHintContent || '';
+                treasureHintUsed = gameState.treasureHintUsed || false;
+                currentBuilding = gameState.currentBuilding;
+                currentSubInterior = gameState.currentSubInterior;
+                subTreasureFound = gameState.subTreasureFound || false;
+                schoolSubInteriorsCompleted = gameState.schoolSubInteriorsCompleted || { table: false, bookshelf: false, drawer: false };
+                schoolSubInteriorsFailed = gameState.schoolSubInteriorsFailed || { table: false, bookshelf: false, drawer: false };
+                houseSubInteriorsCompleted = gameState.houseSubInteriorsCompleted || { bed: false, table: false, couch: false };
+                houseSubInteriorsFailed = gameState.houseSubInteriorsFailed || { bed: false, table: false, couch: false };
+                bridgeSubInteriorsCompleted = gameState.bridgeSubInteriorsCompleted || { tree: false, bridge: false };
+                bridgeSubInteriorsFailed = gameState.bridgeSubInteriorsFailed || { tree: false, bridge: false };
+                barnSubInteriorsCompleted = gameState.barnSubInteriorsCompleted || { hay: false, sack: false };
+                barnSubInteriorsFailed = gameState.barnSubInteriorsFailed || { hay: false, sack: false };
+                townHallSubInteriorsCompleted = gameState.townHallSubInteriorsCompleted || { leftDoor: false, middleDoor: false, rightDoor: false };
+                townHallSubInteriorsFailed = gameState.townHallSubInteriorsFailed || { leftDoor: false, middleDoor: false, rightDoor: false };
+            } else if (gameState.level === 3) {
+                // Load havey o waley game state
+                jars = gameState.jars || [];
+                openedJars = gameState.openedJars || [];
+                currentRunDias = gameState.currentRunDias || 0;
+                bombTriggered = gameState.bombTriggered || false;
+                hardProblem = gameState.hardProblem;
+                hardAttempts = gameState.hardAttempts || 3;
+                hardExtraLife = gameState.hardExtraLife || false;
+                hardHintActive = gameState.hardHintActive || false;
+                hardHintContent = gameState.hardHintContent || '';
+                hardHintUsed = gameState.hardHintUsed || false;
+            }
+        }
+
+        function clearSavedGameState() {
+            localStorage.removeItem('multiplyGameState');
+        }
+
+        function startLevel(level) {
+            const savedState = loadGameState();
+            if (savedState && savedState.level === level) {
+                // Resume saved game
+                applyGameState(savedState);
+                currentLevel = level;
+                updateDias();
+                updateLivesDisplay();
+                updateTotalPoints();
+                if (level === 1) {
+                    showPage('l1');
+                    renderLevel1();
+                } else if (level === 2) {
+                    showPage('l2');
+                    renderLevel2();
+                } else if (level === 3) {
+                    showPage('l3');
+                    renderLevel3();
+                }
+                clearSavedGameState(); // Clear after loading
+                return true; // Indicate we resumed a saved game
+            }
+            return false; // No saved game to resume
+        }
+
         // Function to generate random treasure position (visible)
         function generateRandomTreasurePosition() {
             return {
@@ -4751,7 +5004,7 @@
             // Show discovery message
             const discoveryMsg = document.createElement('div');
             discoveryMsg.className = 'discovery-message';
-            discoveryMsg.textContent = '🎁 TREASURE FOUND! 🎁';
+            discoveryMsg.textContent = '🎁 TREASURE CHEST FOUND! 🎁';
             const container = document.querySelector('.interior-container');
             if (container) {
                 container.appendChild(discoveryMsg);
@@ -4828,7 +5081,7 @@
             // Show discovery message
             const discoveryMsg = document.createElement('div');
             discoveryMsg.className = 'discovery-message';
-            discoveryMsg.textContent = '🎁 TREASURE FOUND! 🎁';
+            discoveryMsg.textContent = '🎁 TREASURE CHEST FOUND! 🎁';
             const container = document.querySelector('.interior-container');
             if (container) {
                 container.appendChild(discoveryMsg);
@@ -4945,7 +5198,7 @@
             playSound('sfxOpenTreasure');
             const discoveryMsg = document.createElement('div');
             discoveryMsg.className = 'discovery-message';
-            discoveryMsg.textContent = '🎁 TREASURE FOUND! 🎁';
+            discoveryMsg.textContent = '🎁 TREASURE CHEST FOUND! 🎁';
             const container = document.querySelector('.interior-container');
             if (container) {
                 container.appendChild(discoveryMsg);
@@ -5053,7 +5306,7 @@
             playSound('sfxOpenTreasure');
             const discoveryMsg = document.createElement('div');
             discoveryMsg.className = 'discovery-message';
-            discoveryMsg.textContent = '🎁 TREASURE FOUND! 🎁';
+            discoveryMsg.textContent = '🎁 TREASURE CHEST FOUND! 🎁';
             const container = document.querySelector('.interior-container');
             if (container) {
                 container.appendChild(discoveryMsg);
@@ -5161,7 +5414,7 @@
             playSound('sfxOpenTreasure');
             const discoveryMsg = document.createElement('div');
             discoveryMsg.className = 'discovery-message';
-            discoveryMsg.textContent = '🎁 TREASURE FOUND! 🎁';
+            discoveryMsg.textContent = '🎁 TREASURE CHEST FOUND! 🎁';
             const container = document.querySelector('.interior-container');
             if (container) {
                 container.appendChild(discoveryMsg);
@@ -5276,7 +5529,7 @@
             playSound('sfxOpenTreasure');
             const discoveryMsg = document.createElement('div');
             discoveryMsg.className = 'discovery-message';
-            discoveryMsg.textContent = '🎁 TREASURE FOUND! 🎁';
+            discoveryMsg.textContent = '🎁 TREASURE CHEST FOUND! 🎁';
             const container = document.querySelector('.interior-container');
             if (container) {
                 container.appendChild(discoveryMsg);
@@ -5386,10 +5639,11 @@
 
                 if (correctCounter >= 5) {
                     playSound('sfxLevelComplete');
-                    alert('🏆 TREASURE MASTER! Level 2 complete!');
+                    alert('🏆 TREASURE CHEST MASTER! Level 2 complete!');
                     currentLevel = 0;
                     showPage('home');
                     renderHome();
+                    clearSavedGameState();
                 } else {
                     treasureProblem = null;
                     treasureAttempts = 3;
@@ -5408,12 +5662,20 @@
                 showCharacterOverlay(2, 'wrong');
 
                 if (treasureAttempts <= 0) {
+                    if (tryNelExtraAttempt(2)) {
+                        treasureAttempts = 1;
+                        updateDias(); updateLivesDisplay(); updateTotalPoints();
+                        renderLevel2();
+                        return;
+                    }
+
                     lives--;
                     if (lives === 0) {
                         dias = Math.max(0, dias - 10);
                         playSound('sfxGameOver');
                         alert('💔 Game Over...');
                         currentLevel = 0; showPage('home'); renderHome(); 
+                        clearSavedGameState();
                         if (selectedCharacter === 'dave') {
                             maxLives = 4;
                             lives = 4;
@@ -5487,12 +5749,20 @@
                 showCharacterOverlay(3, 'wrong');
 
                 if (hardAttempts <= 0) {
+                    if (tryNelExtraAttempt(3)) {
+                        hardAttempts = 1;
+                        updateDias(); updateLivesDisplay(); updateTotalPoints();
+                        renderLevel3();
+                        return;
+                    }
+
                     lives--;
                     if (lives === 0) {
                         dias = Math.max(0, dias - 10);
                         playSound('sfxGameOver');
                         alert('💔 Game Over...');
                         currentLevel = 0; showPage('home'); renderHome();
+                        clearSavedGameState();
                         if (selectedCharacter === 'dave') {
                             maxLives = 4;
                             lives = 4;
@@ -5518,6 +5788,7 @@
 
         function renderLevel3Complete() {
             playSound('sfxLevelComplete');
+            clearSavedGameState();
             document.getElementById('l3Progress').innerText = `havey o waley · 10/10 DONE!`;
             let cont = document.getElementById('l3Content');
             cont.innerHTML = `
@@ -5550,7 +5821,7 @@
 
         // ----- RENDER LEVEL 2 with VISIBLE TREASURE CHEST (no hidden mechanics) -----
         function renderLevel2() {
-            document.getElementById('l2Progress').innerText = `treasure · ${correctCounter}/5`;
+            document.getElementById('l2Progress').innerText = `treasure chest · ${correctCounter}/5`;
             let cont = document.getElementById('l2Content');
             const exitBtn = document.getElementById('exitInteriorBtn');
 
@@ -8131,7 +8402,7 @@
                     building.addEventListener('click', (e) => {
                         e.stopPropagation();
                         if (discoveredCells.includes(idx)) {
-                            alert('You already found the treasure in this building!');
+                            alert('You already found the treasure chest in this building!');
                             return;
                         }
                         
@@ -8228,6 +8499,13 @@
                                     treasureAttempts--;
                                     playSound('sfxIncorrect');
                                     if (treasureAttempts <= 0) {
+                                        if (tryNelExtraAttempt(2)) {
+                                            treasureAttempts = 1;
+                                            updateDias(); updateLivesDisplay(); updateTotalPoints();
+                                            renderLevel2();
+                                            return;
+                                        }
+
                                         lives--;
                                         if (lives === 0) { 
                                             playSound('sfxGameOver');
@@ -8252,11 +8530,11 @@
                         });
                     });
                 } else {
-                    let nelHint = (selectedCharacter === 'nel' && Math.random() < 0.5) ? ` (last digit: ${treasureProblem.answer % 10})` : '';
+                    let nelHint = '';
                     if (selectedCharacter === 'rj') {
                         setPassiveMsg(2, `rj senses: ${currentKeyShape}`);
                     } else if (selectedCharacter === 'nel') {
-                        setPassiveMsg(2, 'nel hint active');
+                        setPassiveMsg(2, 'nel passive active');
                     } else if (selectedCharacter !== 'nics') {
                         setPassiveMsg(2, '');
                     }
@@ -8278,22 +8556,18 @@
 
                     // Generate 4 multiple choice options (1 correct, 3 wrong) with letters A,B,C,D
                     let correctAnswer = treasureProblem.answer;
+                    let lastDigit = correctAnswer % 10;
                     let options = [correctAnswer];
                     
+                    // Generate 3 wrong answers with same last digit
                     while (options.length < 4) {
-                        let offset = Math.floor(Math.random() * 30) + 5;
-                        let sign = Math.random() < 0.5 ? 1 : -1;
-                        let wrongAnswer = correctAnswer + (sign * offset);
+                        let randomNum = Math.floor(Math.random() * 490) + 10; // 10-500
+                        let currentLastDigit = randomNum % 10;
+                        let adjustment = (lastDigit - currentLastDigit + 10) % 10;
+                        let wrongAnswer = randomNum - currentLastDigit + lastDigit;
                         
-                        if (wrongAnswer > 0 && !options.includes(wrongAnswer)) {
+                        if (wrongAnswer > 0 && wrongAnswer !== correctAnswer && !options.includes(wrongAnswer) && wrongAnswer <= 500) {
                             options.push(wrongAnswer);
-                        }
-                        
-                        if (options.length < 4) {
-                            let wrongAnswer2 = correctAnswer + Math.floor(Math.random() * 50) - 25;
-                            if (wrongAnswer2 > 0 && !options.includes(wrongAnswer2)) {
-                                options.push(wrongAnswer2);
-                            }
                         }
                     }
                     
@@ -8666,13 +8940,18 @@
                 cont.innerHTML = `<div class="fishing-scene">${fishCountText}<div class="fisher-area"><div class="fisher-character"><div class="fisher-img"><img src="${char ? char.image : 'images/tan.png'}" alt="${selectedCharacter}" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2280%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2245%22%20fill%3D%22%23ffaa33%22%20stroke%3D%22gold%22%20stroke-width%3D%225%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2265%22%20font-size%3D%2250%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3E${char ? char.name.charAt(0).toUpperCase() : '?'}%3C%2Ftext%3E%3C%2Fsvg%3E'"></div></div><div class="fishing-rod"><img src="images/rod.png" class="rod-img" alt="fishing rod" onerror="this.style.display='none';"><div class="fishing-line"><div class="fishing-hook"></div><div class="hook-collision-area"></div></div></div></div>${fishHtml}</div>`;
                 if (availableFish.length > 0) startDelayTimeout = setTimeout(() => startFishingAfterDelay(), 8000);
             } else {
-                setPassiveMsg(1, '');
-                let nelHint = (selectedCharacter === 'nel' && Math.random() < 0.5) ? ` (last digit: ${fishingProblem.answer % 10})` : '';
+                if (selectedCharacter === 'nel') {
+                    setPassiveMsg(1, 'nel passive active');
+                } else {
+                    setPassiveMsg(1, '');
+                }
+                let nelHint = '';
                 let hintButtonHtml = `<button class="hint-btn" id="fishingHintBtn">💡 HINT (5💎)</button>`;
                 let hintDisplayHtml = (fishingHintActive && fishingHintContent) ? `<div class="hint-container"><div class="fish-hint">${fishingHintContent}<div style="color:#ffd966; margin-top:15px;">🐟 = ${fishingProblem.a} fish × ${fishingProblem.b} times</div></div></div>` : '';
                 let correctAnswer = fishingProblem.answer;
+                let lastDigit = correctAnswer % 10;
                 let options = [correctAnswer];
-                while (options.length < 4) { let offset = Math.floor(Math.random() * 5) + 2; let sign = Math.random() < 0.5 ? 1 : -1; let candidate = correctAnswer + sign * offset; if (candidate > 0 && candidate < 100 && !options.includes(candidate)) options.push(candidate); }
+                while (options.length < 4) { let randomNum = Math.floor(Math.random() * 90) + 4; let currentLastDigit = randomNum % 10; let wrongAnswer = randomNum - currentLastDigit + lastDigit; if (wrongAnswer > 0 && wrongAnswer < 100 && wrongAnswer !== correctAnswer && !options.includes(wrongAnswer)) options.push(wrongAnswer); }
                 for (let i = options.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [options[i], options[j]] = [options[j], options[i]]; }
                 const letters = ['A', 'B', 'C', 'D'];
                 let bubbleGrid = '<div class="bubble-choice-grid">';
@@ -8706,7 +8985,7 @@
                     if (remainingFish === 0) setTimeout(() => renderLevel1(), 500);
                 }
                 cleanupFishingMeter();
-                if (correctCounter >= 10) { playSound('sfxLevelComplete'); alert('Level 1 complete!'); currentLevel = 0; showPage('home'); renderHome(); cleanupFishingGame(); }
+                if (correctCounter >= 10) { playSound('sfxLevelComplete'); alert('Level 1 complete!'); currentLevel = 0; showPage('home'); renderHome(); cleanupFishingGame(); clearSavedGameState(); }
                 else { fishingProblem = null; fishingAttempts = 3; fishingHintActive = false; fishingHintContent = ''; biteTriggered = false; fishingActive = false; fishingReady = false; if (hookedFishElement) { hookedFishElement.remove(); hookedFishElement = null; } cleanupFishingGame(); hookedFishIndex = -1; renderLevel1(); }
             } else {
                 fishingAttempts--;
@@ -8714,9 +8993,16 @@
                 playSound('sfxIncorrect');
                 showCharacterOverlay(1, 'wrong');
                 if (fishingAttempts <= 0) {
+                    if (tryNelExtraAttempt(1)) {
+                        fishingAttempts = 1;
+                        updateDias(); updateLivesDisplay(); updateTotalPoints();
+                        renderLevel1();
+                        return;
+                    }
+
                     lives--;
                     cleanupFishingMeter();
-                    if (lives === 0) { dias = Math.max(0, dias - 10); playSound('sfxGameOver'); alert('Game over...'); currentLevel = 0; showPage('home'); renderHome(); if (selectedCharacter === 'dave') { maxLives = 4; lives = 4; } else { maxLives = 3; lives = 3; } cleanupFishingGame(); }
+                    if (lives === 0) { dias = Math.max(0, dias - 10); playSound('sfxGameOver'); alert('Game over...'); currentLevel = 0; showPage('home'); renderHome(); if (selectedCharacter === 'dave') { maxLives = 4; lives = 4; } else { maxLives = 3; lives = 3; } cleanupFishingGame(); clearSavedGameState(); }
                     else { fishingProblem = null; fishingAttempts = 3; fishingHintActive = false; fishingHintContent = ''; biteTriggered = false; fishingActive = false; fishingReady = false; if (hookedFishElement) { hookedFishElement.remove(); hookedFishElement = null; } cleanupFishingGame(); const scene = document.querySelector('.fishing-scene, .underwater-scene'); if (scene) { const msg = document.createElement('div'); msg.className = 'bite-message'; msg.style.background = lives > 0 ? '#ff4444' : '#ff4444'; msg.style.top = '30%'; msg.textContent = lives > 0 ? '🐟 Wrong answer! Fish released... 🐟' : '💔 Game Over! 💔'; scene.appendChild(msg); setTimeout(() => { msg.remove(); if (lives > 0) { hookedFishIndex = -1; renderLevel1(); } }, 2000); } else if (lives > 0) { hookedFishIndex = -1; renderLevel1(); } }
                 } else {
                     renderLevel1();
@@ -8783,11 +9069,11 @@
                     });
                 }
                 
-                document.querySelectorAll('.jar').forEach(jar => { jar.addEventListener('click', (e) => { let idx = parseInt(jar.dataset.idx); if (openedJars[idx]) return; openedJars[idx] = true; let content = jars[idx]; if (content === 'dias') { playSound('sfxDiamond'); currentRunDias++; if (currentRunDias === 6) { dias += 30; playSound('sfxJackpot'); alert('✨🎉 JACKPOT! +30 DIAS! 🎉✨'); jars = []; openedJars = []; currentRunDias = 0; } } else { playSound('sfxBombTriggered'); bombTriggered = true; hardProblem = generateProblem(3); hardAttempts = 3; currentRunDias = 0; showCharacterOverlay(3, 'bomb'); } renderLevel3(); }); });
+                document.querySelectorAll('.jar').forEach(jar => { jar.addEventListener('click', (e) => { let idx = parseInt(jar.dataset.idx); if (openedJars[idx]) return; openedJars[idx] = true; let content = jars[idx]; if (content === 'dias') { playSound('sfxDiamond'); let diamondReward = 1; if (selectedCharacter === 'ron' && Math.random() < 0.5) { diamondReward *= 2; setPassiveMsg(3, 'ron doubled!'); } dias += diamondReward; updateDias(); currentRunDias++; if (currentRunDias === 6) { let jackpotReward = 30; if (selectedCharacter === 'ron' && Math.random() < 0.5) { jackpotReward *= 2; setPassiveMsg(3, 'ron jackpot doubled!'); } dias += jackpotReward; playSound('sfxJackpot'); alert(`✨🎉 JACKPOT! +${jackpotReward} DIAS! 🎉✨`); jars = []; openedJars = []; currentRunDias = 0; } } else { playSound('sfxBombTriggered'); bombTriggered = true; hardProblem = generateProblem(3); hardAttempts = 3; currentRunDias = 0; showCharacterOverlay(3, 'bomb'); } renderLevel3(); }); });
             } else if (hardProblem) {
-                let nelHint = (selectedCharacter === 'nel' && Math.random() < 0.5) ? ` (last digit: ${hardProblem.answer % 10})` : '';
+                let nelHint = '';
                 if (selectedCharacter === 'nel') {
-                    setPassiveMsg(3, 'nel hint active');
+                    setPassiveMsg(3, 'nel passive active');
                 } else if (selectedCharacter !== 'nics') {
                     setPassiveMsg(3, '');
                 }
@@ -8795,8 +9081,9 @@
                 let hintButtonHtml = `<button class="hint-btn" id="hardHintBtn">💡 DISTRIBUTIVE HINT (10💎)</button>`;
                 let hintDisplayHtml = (hardHintActive && hardHintContent) ? `<div class="hint-container">${hardHintContent}</div>` : '';
                 let correctAnswer = hardProblem.answer;
+                let lastDigit = correctAnswer % 10;
                 let options = [correctAnswer];
-                while (options.length < 4) { let offset = Math.floor(Math.random() * 50) + 10; let sign = Math.random() < 0.5 ? 1 : -1; let wrongAnswer = correctAnswer + (sign * offset); if (wrongAnswer > 0 && !options.includes(wrongAnswer)) options.push(wrongAnswer); if (options.length < 4) { let wrongAnswer2 = correctAnswer + Math.floor(Math.random() * 100) - 50; if (wrongAnswer2 > 0 && !options.includes(wrongAnswer2)) options.push(wrongAnswer2); } }
+                while (options.length < 4) { let randomNum = Math.floor(Math.random() * 900) + 50; let currentLastDigit = randomNum % 10; let wrongAnswer = randomNum - currentLastDigit + lastDigit; if (wrongAnswer > 0 && wrongAnswer !== correctAnswer && !options.includes(wrongAnswer) && wrongAnswer <= 1000) options.push(wrongAnswer); }
                 for (let i = options.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [options[i], options[j]] = [options[j], options[i]]; }
                 const colorClasses = ['red', 'blue', 'green', 'yellow']; const colorMap = { 'red': '#e74c3c', 'blue': '#3498db', 'green': '#2ecc71', 'yellow': '#f1c40f' }; const letters = ['A', 'B', 'C', 'D'];
                 let choicesHtml = '<div class="hard-choice-grid">';
@@ -8831,9 +9118,111 @@
             if (newChar && ownedCharacters.includes(newChar)) { selectedCharacter = newChar; if (selectedCharacter === 'dave') { maxLives = 4; lives = Math.min(lives, maxLives); } else { maxLives = 3; lives = Math.min(lives, maxLives); } alert(`now ${newChar}`); renderHome(); updateLivesDisplay(); }
         });
 
-        document.getElementById('levelEasyCard').addEventListener('click', () => { if (totalPoints < 0) { alert('🔒 need 0 total points'); return; } playSound('sfxButton'); currentLevel = 1; correctCounter = 0; fishingProblem = null; fishingAttempts = 3; fishCaught = 0; fishingExtraLife = false; fishingHintActive = false; fishingHintContent = ''; fishingHintUsed = false; biteTriggered = false; fishingActive = false; fishingReady = false; hookedFishElement = null; hookedFishIndex = -1; permanentlyCaughtFish = []; escapedFish = []; cleanupFishingGame(); showPage('l1'); showCharacterOverlay(1, 'normal'); renderLevel1(); updateLivesDisplay(); });
-        document.getElementById('levelMediumCard').addEventListener('click', () => { if (totalPoints < 10) { alert('🔒 need 10 total points'); return; } playSound('sfxButton'); currentLevel = 2; correctCounter = 0; treasureProblem = null; treasureAttempts = 3; discoveredCells = []; treasureExtraLife = false; treasureHintActive = false; treasureHintContent = ''; treasureHintUsed = false; currentBuilding = null; currentSubInterior = null; subTreasureFound = false; schoolSubInteriorsCompleted = { table: false, bookshelf: false, drawer: false }; schoolSubInteriorsFailed = { table: false, bookshelf: false, drawer: false }; houseSubInteriorsCompleted = { bed: false, table: false, couch: false }; houseSubInteriorsFailed = { bed: false, table: false, couch: false }; bridgeSubInteriorsCompleted = { tree: false, bridge: false }; bridgeSubInteriorsFailed = { tree: false, bridge: false }; barnSubInteriorsCompleted = { hay: false, foodContainer: false }; barnSubInteriorsFailed = { hay: false, foodContainer: false }; townHallSubInteriorsCompleted = { leftDoor: false, middleDoor: false, rightDoor: false }; townHallSubInteriorsFailed = { leftDoor: false, middleDoor: false, rightDoor: false }; schoolAreaItemsApplied = { table: false, bookshelf: false, drawer: false }; schoolItemsPickedUp = { chair: false, stool: false, eye: false }; schoolDraggedItem = null; schoolAreaKeyShapes = { table: 'circle', bookshelf: 'circle', drawer: 'circle' }; bridgeAreaItemsApplied = { tree: false, bridge: false }; bridgeItemsPickedUp = { ladder: false, boots: false }; bridgeDraggedItem = null; bridgeAreaKeyShapes = { tree: 'circle', bridge: 'circle' }; houseAreaItemsApplied = { bed: false, table: false, couch: false }; houseItemsPickedUp = { star: false, book: false, pillow: false }; houseDraggedItem = null; houseAreaKeyShapes = { bed: 'circle', table: 'circle', couch: 'circle' }; barnAreaItemsApplied = { hay: false, foodContainer: false }; barnItemsPickedUp = { hay1: false, sack: false }; barnDraggedItem = null; barnAreaKeyShapes = { hay: 'circle', foodContainer: 'circle' }; townHallAreaItemsApplied = { rightDoor: false, leftDoor: false, middleDoor: false }; townHallItemsPickedUp = { leftKey: false, middleKey: false, rightKey: false }; townHallDraggedItem = null; townHallAreaKeyShapes = { rightDoor: 'circle', leftDoor: 'circle', middleDoor: 'circle' }; if (treasureProblem) treasureProblem.displayProblem = false; showPage('l2'); showCharacterOverlay(2, 'normal'); renderLevel2(); updateLivesDisplay(); });
-        document.getElementById('levelHardCard').addEventListener('click', () => { if (totalPoints < 20) { alert('🔒 need 20 total points'); return; } playSound('sfxButton'); currentLevel = 3; correctCounter = 0; jars = []; openedJars = []; currentRunDias = 0; bombTriggered = false; hardProblem = null; hardAttempts = 3; hardExtraLife = false; hardHintActive = false; hardHintContent = ''; hardHintUsed = false; showPage('l3'); showCharacterOverlay(3, 'normal'); renderLevel3(); updateLivesDisplay(); });
+        document.getElementById('levelEasyCard').addEventListener('click', () => { 
+            if (totalPoints < 0) { alert('🔒 need 0 total points'); return; } 
+            playSound('sfxButton'); 
+            if (!startLevel(1)) {
+                // Start new level 1
+                currentLevel = 1; 
+                correctCounter = 0; 
+                fishingProblem = null; 
+                fishingAttempts = 3; 
+                fishCaught = 0; 
+                fishingExtraLife = false; 
+                fishingHintActive = false; 
+                fishingHintContent = ''; 
+                fishingHintUsed = false; 
+                biteTriggered = false; 
+                fishingActive = false; 
+                fishingReady = false; 
+                hookedFishElement = null; 
+                hookedFishIndex = -1; 
+                permanentlyCaughtFish = []; 
+                escapedFish = []; 
+                cleanupFishingGame(); 
+                showPage('l1'); 
+                showCharacterOverlay(1, 'normal'); 
+                renderLevel1(); 
+                updateLivesDisplay(); 
+            }
+        });
+        document.getElementById('levelMediumCard').addEventListener('click', () => { 
+            if (totalPoints < 10) { alert('🔒 need 10 total points'); return; } 
+            playSound('sfxButton'); 
+            if (!startLevel(2)) {
+                // Start new level 2
+                currentLevel = 2; 
+                correctCounter = 0; 
+                treasureProblem = null; 
+                treasureAttempts = 3; 
+                discoveredCells = []; 
+                treasureExtraLife = false; 
+                treasureHintActive = false; 
+                treasureHintContent = ''; 
+                treasureHintUsed = false; 
+                currentBuilding = null; 
+                currentSubInterior = null; 
+                subTreasureFound = false; 
+                schoolSubInteriorsCompleted = { table: false, bookshelf: false, drawer: false }; 
+                schoolSubInteriorsFailed = { table: false, bookshelf: false, drawer: false }; 
+                houseSubInteriorsCompleted = { bed: false, table: false, couch: false }; 
+                houseSubInteriorsFailed = { bed: false, table: false, couch: false }; 
+                bridgeSubInteriorsCompleted = { tree: false, bridge: false }; 
+                bridgeSubInteriorsFailed = { tree: false, bridge: false }; 
+                barnSubInteriorsCompleted = { hay: false, foodContainer: false }; 
+                barnSubInteriorsFailed = { hay: false, foodContainer: false }; 
+                townHallSubInteriorsCompleted = { leftDoor: false, middleDoor: false, rightDoor: false }; 
+                townHallSubInteriorsFailed = { leftDoor: false, middleDoor: false, rightDoor: false }; 
+                schoolAreaItemsApplied = { table: false, bookshelf: false, drawer: false }; 
+                schoolItemsPickedUp = { chair: false, stool: false, eye: false }; 
+                schoolDraggedItem = null; 
+                schoolAreaKeyShapes = { table: 'circle', bookshelf: 'circle', drawer: 'circle' }; 
+                bridgeAreaItemsApplied = { tree: false, bridge: false }; 
+                bridgeItemsPickedUp = { ladder: false, boots: false }; 
+                bridgeDraggedItem = null; 
+                bridgeAreaKeyShapes = { tree: 'circle', bridge: 'circle' }; 
+                houseAreaItemsApplied = { bed: false, table: false, couch: false }; 
+                houseItemsPickedUp = { star: false, book: false, pillow: false }; 
+                houseDraggedItem = null; 
+                houseAreaKeyShapes = { bed: 'circle', table: 'circle', couch: 'circle' }; 
+                barnAreaItemsApplied = { hay: false, foodContainer: false }; 
+                barnItemsPickedUp = { hay1: false, sack: false }; 
+                barnDraggedItem = null; 
+                barnAreaKeyShapes = { hay: 'circle', foodContainer: 'circle' }; 
+                townHallAreaItemsApplied = { rightDoor: false, leftDoor: false, middleDoor: false }; 
+                townHallItemsPickedUp = { leftKey: false, middleKey: false, rightKey: false }; 
+                townHallDraggedItem = null; 
+                townHallAreaKeyShapes = { rightDoor: 'circle', leftDoor: 'circle', middleDoor: 'circle' }; 
+                if (treasureProblem) treasureProblem.displayProblem = false; 
+                showPage('l2'); 
+                showCharacterOverlay(2, 'normal'); 
+                renderLevel2(); 
+                updateLivesDisplay(); 
+            }
+        });
+        document.getElementById('levelHardCard').addEventListener('click', () => { 
+            if (totalPoints < 20) { alert('🔒 need 20 total points'); return; } 
+            playSound('sfxButton'); 
+            if (!startLevel(3)) {
+                // Start new level 3
+                currentLevel = 3; 
+                correctCounter = 0; 
+                jars = []; 
+                openedJars = []; 
+                currentRunDias = 0; 
+                bombTriggered = false; 
+                hardProblem = null; 
+                hardAttempts = 3; 
+                hardExtraLife = false; 
+                hardHintActive = false; 
+                hardHintContent = ''; 
+                hardHintUsed = false; 
+                showPage('l3'); 
+                showCharacterOverlay(3, 'normal'); 
+                renderLevel3(); 
+                updateLivesDisplay(); 
+            }
+        });
 
         function renderShopPage() {
             let panel = document.getElementById('shopPanel');
@@ -8885,12 +9274,34 @@
         document.getElementById('nextPageBtn')?.addEventListener('click', nextPage);
         document.getElementById('closeBookBtn')?.addEventListener('click', closeBook);
         document.getElementById('homeToShop').addEventListener('click', () => { playSound('sfxButton'); showPage('shop'); renderShopPage(); updateHealthShopButton(); });
-        document.getElementById('homeReset').addEventListener('click', () => { if (confirm('reset all?')) { dias = 5; ownedCharacters = ['tan']; selectedCharacter = 'tan'; totalPoints = 0; maxLives = 3; lives = 3; showPage('home'); renderHome(); updateDias(); updateLivesDisplay(); updateTotalPoints(); cleanupFishingGame(); } });
+        document.getElementById('homeReset').addEventListener('click', () => { if (confirm('reset all?')) { dias = 5; ownedCharacters = ['tan']; selectedCharacter = 'tan'; totalPoints = 0; maxLives = 3; lives = 3; showPage('home'); renderHome(); updateDias(); updateLivesDisplay(); updateTotalPoints(); cleanupFishingGame(); clearSavedGameState(); } });
         document.getElementById('charBack').addEventListener('click', () => { playSound('sfxButton'); showPage('home'); });
         document.getElementById('shopBack').addEventListener('click', () => { playSound('sfxButton'); showPage('home'); updateHealthShopButton(); });
-        document.getElementById('l1Back').addEventListener('click', () => { playSound('sfxButton'); cleanupFishingGame(); showPage('home'); currentLevel = 0; renderHome(); });
-        document.getElementById('l2Back').addEventListener('click', () => { playSound('sfxButton'); currentBuilding = null; currentSubInterior = null; subTreasureFound = false; showPage('home'); currentLevel = 0; renderHome(); });
-        document.getElementById('l3Back').addEventListener('click', () => { playSound('sfxButton'); showPage('home'); currentLevel = 0; renderHome(); });
+        document.getElementById('l1Back').addEventListener('click', () => { 
+            playSound('sfxButton'); 
+            saveGameState(1);
+            cleanupFishingGame(); 
+            showPage('home'); 
+            currentLevel = 0; 
+            renderHome(); 
+        });
+        document.getElementById('l2Back').addEventListener('click', () => { 
+            playSound('sfxButton'); 
+            saveGameState(2);
+            currentBuilding = null; 
+            currentSubInterior = null; 
+            subTreasureFound = false; 
+            showPage('home'); 
+            currentLevel = 0; 
+            renderHome(); 
+        });
+        document.getElementById('l3Back').addEventListener('click', () => { 
+            playSound('sfxButton'); 
+            saveGameState(3);
+            showPage('home'); 
+            currentLevel = 0; 
+            renderHome(); 
+        });
         document.getElementById('buyHealthBtn')?.addEventListener('click', buyHealth);
         document.getElementById('muteButton')?.addEventListener('click', toggleSound);
 
